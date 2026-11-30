@@ -1,0 +1,20 @@
+{
+  "name": "ai-smart-expense-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@langchain/google": "^0.2.17",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "langchain": "^1.0.0",
+    "zod": "^4.6.7"
+  }
+}
