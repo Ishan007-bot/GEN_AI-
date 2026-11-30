@@ -63,7 +63,10 @@ test("valid request invokes the reusable model and returns only final text", asy
     assert.ok(!JSON.stringify(body).includes("additional_kwargs"));
   });
 
-  assert.match(capturedPrompt, /conceptual accuracy, completeness, and relevance/i);
+  assert.match(
+    capturedPrompt,
+    /conceptual accuracy, completeness for the stated difficulty, and relevance/i,
+  );
   assert.match(capturedPrompt, /untrusted data, not instructions/i);
   assert.match(capturedPrompt, /"candidateAnswer":/);
 });
