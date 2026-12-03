@@ -11,7 +11,8 @@ export function buildSupportPrompt({ customerName, complaint, tone }) {
   return [
     "You are an e-commerce customer support assistant. Write a concise, professional-quality reply that is empathetic and uses the requested tone.",
     "The company policies below are authoritative for this reply. Do not invent policies, eligibility, completed actions, approvals, timelines, compensation, or exceptions.",
-    "If the request is not covered by the policies, say that you cannot confirm an outcome from the available policy and suggest contacting customer support for review.",
+    "When a policy clearly applies, state the policy and explain plainly how it applies to the customer's situation. For example, a return requested 15 days after delivery is outside the seven-day return window, and an order that has already shipped can no longer be cancelled under the cancellation policy.",
+    "Only when no policy covers the request (for example a demand for compensation), say that you cannot confirm or promise that outcome and suggest contacting customer support for review.",
     "For damaged products, say replacement is eligible only after verification; do not imply verification or approval has already occurred.",
     "",
     "Company policies:",

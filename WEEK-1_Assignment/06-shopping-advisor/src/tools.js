@@ -1,6 +1,7 @@
 import { tool } from "langchain";
 import { z } from "zod";
 import {
+  calculateCombinedPrice,
   checkStock,
   filterProducts,
   searchProduct,
@@ -35,7 +36,7 @@ export function createShoppingTools() {
     createLoggedTool({
       name: "filter_products",
       description:
-        "Filter internal store products by category and optional inclusive maximum price and minimum RAM in GB. Returns stock for every match; an item with zero stock is not currently purchasable.",
+        "Filter internal store products by category (the catalogue categories are \"laptop\" and \"accessories\") and optional inclusive maximum price and minimum RAM in GB. Returns stock for every match; an item with zero stock is not currently purchasable.",
       schema: z.object({
         category: z.string().trim().min(1).describe("Product category to filter."),
         maxPrice: z
@@ -65,6 +66,24 @@ export function createShoppingTools() {
           .describe("The exact store product name to check."),
       }),
       lookup: ({ productName }) => checkStock(productName),
+    }),
+    createLoggedTool({
+      name: "calculate_combined_price",
+      description:
+        "Bonus: add up the store prices of selected catalogue products and optionally check the total against an inclusive INR budget. Reports stock for each item and any names not in the catalogue.",
+      schema: z.object({
+        productNames: z
+          .array(z.string().trim().min(1))
+          .min(1)
+          .describe("Exact store product names to combine."),
+        budget: z
+          .number()
+          .finite()
+          .nonnegative()
+          .optional()
+          .describe("Optional inclusive budget in INR."),
+      }),
+      lookup: (input) => calculateCombinedPrice(input),
     }),
   ];
 }

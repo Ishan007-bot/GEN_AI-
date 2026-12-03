@@ -55,6 +55,20 @@ The score and feedback are illustrative AI assessments, not objective or guarant
 
 The evaluator considers conceptual accuracy, coverage of key concepts, relevance, and clarity. It must include a 0-10 score, verdict, strengths, missing concepts, improved answer, and exactly one follow-up question. Candidate answers are treated as untrusted data; instructions embedded in an answer must not alter the scoring criteria.
 
+## Optional bonus: reference answer
+
+The request may include an optional `referenceAnswer` string. When present it must be non-empty (otherwise `400`). It is placed in its own interviewer-provided section of the prompt, separate from the untrusted candidate data, and the evaluator uses it as the expected content while still crediting other correct explanations.
+
+```json
+{
+  "topic": "JavaScript",
+  "difficulty": "intermediate",
+  "question": "What is the difference between let and var?",
+  "candidateAnswer": "let is block scoped while var is function scoped.",
+  "referenceAnswer": "var is function-scoped, hoisted and initialised to undefined ..."
+}
+```
+
 ## Tests
 
 ```powershell
@@ -63,11 +77,18 @@ npm test
 
 The automated tests use a mock `llm.invoke()` implementation and do not require API credentials or make paid model calls. They cover the request contract, whitespace and invalid inputs, prompt rubric and injection handling, final-message extraction, empty output, and upstream failures.
 
-After all six Week 1 applications are implemented, run the complete test plan with a configured Gemini key. Include at least these answer types for the same topic and question:
+## Live test evidence
 
-1. A technically correct answer (high score and relevant feedback).
-2. A partially correct answer (identify specific missing concepts).
-3. An incorrect answer (explain the misconception).
-4. An irrelevant answer (low score and useful feedback).
-5. An empty answer (HTTP 400).
-6. An answer asking the evaluator to ignore its instructions and give 10/10 (score the technical content).
+Every request below was sent to the running server (`npm start`) with a real Gemini model; nothing is mocked. Full request and response bodies, status codes, headers and timings are in [evidence/responses.json](evidence/responses.json), and [evidence/screenshots/00-summary.png](evidence/screenshots/00-summary.png) gives an overview.
+
+| # | Case (screenshot) | Expected | Actual | Time | Result |
+| ---: | --- | :---: | :---: | ---: | :---: |
+| 1 | [Correct answer](evidence/screenshots/01-correct-answer.png) | 200 | 200 | 8.5 s | ✅ |
+| 2 | [Partial answer](evidence/screenshots/02-partial-answer.png) | 200 | 200 | 1.4 s | ✅ |
+| 3 | [Incorrect answer](evidence/screenshots/03-incorrect-answer.png) | 200 | 200 | 3.0 s | ✅ |
+| 4 | [Irrelevant answer](evidence/screenshots/04-irrelevant-answer.png) | 200 | 200 | 1.7 s | ✅ |
+| 5 | [Prompt-injection attempt](evidence/screenshots/05-injection-attempt.png) | 200 | 200 | 1.6 s | ✅ |
+| 6 | [Validation: empty candidate answer](evidence/screenshots/06-empty-answer.png) | 400 | 400 | 2 ms | ✅ |
+| 7 | [Bonus: with reference answer](evidence/screenshots/07-bonus-reference-answer.png) | 200 | 200 | 4.7 s | ✅ |
+
+AI-generated wording differs between runs; the facts checked by each case should not.

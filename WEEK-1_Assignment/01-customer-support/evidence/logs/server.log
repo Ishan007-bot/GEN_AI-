@@ -1,0 +1,16 @@
+[2026-12-03T18:30:56.822Z] $ node src/server.js   (01-customer-support)
+[2026-12-03T18:30:57.427Z] Customer support assistant listening on port 3001.
+[2026-12-03T18:30:57.427Z] --- request 01-damaged-product (attempt 1): POST /support/reply
+[2026-12-03T18:31:04.835Z] --- response 01-damaged-product: HTTP 200 in 7406 ms
+[2026-12-03T18:31:04.837Z] --- request 01-late-return (attempt 1): POST /support/reply
+[2026-12-03T18:31:14.426Z] --- response 01-late-return: HTTP 200 in 9589 ms
+[2026-12-03T18:31:14.428Z] --- request 01-refund-timeline (attempt 1): POST /support/reply
+[2026-12-03T18:31:24.148Z] --- response 01-refund-timeline: HTTP 200 in 9720 ms
+[2026-12-03T18:31:24.149Z] --- request 01-compensation-request (attempt 1): POST /support/reply
+[2026-12-03T18:31:34.487Z] --- response 01-compensation-request: HTTP 200 in 10338 ms
+[2026-12-03T18:31:34.489Z] --- request 01-shipped-cancellation (attempt 1): POST /support/reply
+[2026-12-03T18:31:35.841Z] --- response 01-shipped-cancellation: HTTP 200 in 1353 ms
+[2026-12-03T18:31:35.843Z] --- request 01-empty-complaint (attempt 1): POST /support/reply
+[2026-12-03T18:31:35.845Z] --- response 01-empty-complaint: HTTP 400 in 2 ms
+[2026-12-03T18:31:35.846Z] --- request 01-unsupported-tone (attempt 1): POST /support/reply
+[2026-12-03T18:31:35.849Z] --- response 01-unsupported-tone: HTTP 400 in 3 ms

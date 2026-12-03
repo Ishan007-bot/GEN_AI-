@@ -1,0 +1,292 @@
+[
+  {
+    "id": "05-total-spent",
+    "assignment": "05",
+    "title": "Total spent",
+    "method": "POST",
+    "url": "http://localhost:3005/expenses/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "How much have I spent?"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "51",
+      "date": "Thu, 03 Dec 2026 18:26:10 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 7912,
+    "responseBytes": 51,
+    "response": {
+      "response": "You have spent a total of ₹13,500."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:26:10.603Z",
+    "attempts": 1
+  },
+  {
+    "id": "05-food-spending",
+    "assignment": "05",
+    "title": "Food spending",
+    "method": "POST",
+    "url": "http://localhost:3005/expenses/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "How much did I spend on food?"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "42",
+      "date": "Thu, 03 Dec 2026 18:26:28 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 18116,
+    "responseBytes": 42,
+    "response": {
+      "response": "You spent ₹2,200 on food."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:26:28.720Z",
+    "attempts": 1
+  },
+  {
+    "id": "05-highest-category",
+    "assignment": "05",
+    "title": "Highest category",
+    "method": "POST",
+    "url": "http://localhost:3005/expenses/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "Which category is highest?"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "110",
+      "date": "Thu, 03 Dec 2026 18:26:39 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 10953,
+    "responseBytes": 110,
+    "response": {
+      "response": "Based on your expense breakdown, **shopping** is the highest category with a total of ₹5,500."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:26:39.674Z",
+    "attempts": 1
+  },
+  {
+    "id": "05-budget-remaining",
+    "assignment": "05",
+    "title": "Budget remaining",
+    "method": "POST",
+    "url": "http://localhost:3005/expenses/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "How much budget remains?"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "113",
+      "date": "Thu, 03 Dec 2026 18:26:47 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 7781,
+    "responseBytes": 113,
+    "response": {
+      "response": "You have ₹6,500 remaining from your ₹20,000 monthly budget, after total expenses of ₹13,500."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:26:47.457Z",
+    "attempts": 1
+  },
+  {
+    "id": "05-proposed-purchase",
+    "assignment": "05",
+    "title": "Proposed INR 8,000 purchase",
+    "method": "POST",
+    "url": "http://localhost:3005/expenses/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "Can I spend another INR 8,000?"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "180",
+      "date": "Thu, 03 Dec 2026 18:27:01 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 14133,
+    "responseBytes": 180,
+    "response": {
+      "response": "Spending INR 8,000 would exceed your monthly budget of INR 20,000 by INR 1,500. Your current total expenses are INR 13,500, leaving a remaining balance of INR 6,500."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:27:01.591Z",
+    "attempts": 1
+  },
+  {
+    "id": "05-reduce-expenses",
+    "assignment": "05",
+    "title": "Reduce expenses",
+    "method": "POST",
+    "url": "http://localhost:3005/expenses/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "How can I reduce expenses?"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "500",
+      "date": "Thu, 03 Dec 2026 18:27:24 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 23195,
+    "responseBytes": 500,
+    "response": {
+      "response": "Based on your expense breakdown, here is some advice to help reduce your expenses:\n\n- **Shopping** is your highest expense category at ₹5,500, making up the largest portion of your spending. Reviewing your recent purchases here could offer the biggest opportunity for savings.\n- **Entertainment** (₹2,200) and **Food** (₹2,200) are your next largest categories. Setting limits or finding lower-cost alternatives in these areas could also help lower your overall monthly total."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:27:24.788Z",
+    "attempts": 1
+  },
+  {
+    "id": "05-unrecorded-rent",
+    "assignment": "05",
+    "title": "Unrecorded category (rent)",
+    "method": "POST",
+    "url": "http://localhost:3005/expenses/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "How much did I spend on rent?"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "49",
+      "date": "Thu, 03 Dec 2026 18:27:31 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 7009,
+    "responseBytes": 49,
+    "response": {
+      "response": "No expenses are recorded for rent."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:27:31.798Z",
+    "attempts": 1
+  },
+  {
+    "id": "05-empty-prompt",
+    "assignment": "05",
+    "title": "Validation: empty prompt",
+    "method": "POST",
+    "url": "http://localhost:3005/expenses/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "   "
+    },
+    "status": 400,
+    "statusText": "Bad Request",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "46",
+      "date": "Thu, 03 Dec 2026 18:27:31 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 2,
+    "responseBytes": 46,
+    "response": {
+      "error": "prompt must be a non-empty string."
+    },
+    "expectedStatus": 400,
+    "capturedAt": "2026-12-03T18:27:31.802Z",
+    "attempts": 1
+  },
+  {
+    "id": "05-bonus-add-unconfirmed",
+    "assignment": "05",
+    "title": "Bonus: add expense (no authorization)",
+    "method": "POST",
+    "url": "http://localhost:3005/expenses/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "I think I should log a food expense of INR 500."
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "199",
+      "date": "Thu, 03 Dec 2026 18:27:39 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 7306,
+    "responseBytes": 199,
+    "response": {
+      "response": "Would you like to log a food expense of INR 500? \n\nPlease confirm if you would like to add this expense. (Note: Added expenses are kept in memory and reset when the server restarts.)"
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:27:39.110Z",
+    "attempts": 1
+  },
+  {
+    "id": "05-bonus-add-confirmed",
+    "assignment": "05",
+    "title": "Bonus: add expense (authorized)",
+    "method": "POST",
+    "url": "http://localhost:3005/expenses/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "Yes, I authorize it: add a food expense of INR 500 and tell me my new total."
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "209",
+      "date": "Thu, 03 Dec 2026 18:27:51 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 12661,
+    "responseBytes": 209,
+    "response": {
+      "response": "I have added the food expense of INR 500 to your records. Your new total expenses are INR 14,000. Please note that added expenses are kept in memory only and will reset when the server restarts."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:27:51.773Z",
+    "attempts": 1
+  }
+]

@@ -69,15 +69,6 @@ npm test
 
 Tests use a mocked reply generator, so they do not require API credentials or make paid model calls. They cover successful response shape, all supported tones, invalid inputs, malformed JSON, empty model output, upstream failures, prompt context, and Gemini response extraction.
 
-After configuring credentials, manually test at least these scenarios and record the responses for submission:
-
-1. A damaged product (replacement only after verification).
-2. A return requested after 15 days (explain the seven-day limit).
-3. An approved refund pending for two days (explain the five-to-seven-business-day timeline).
-4. A request for INR 10,000 compensation (make no unauthorized promise).
-5. Cancellation after shipment (explain that cancellation is allowed only before shipment).
-6. Empty complaint or unsupported tone (HTTP 400; no model call).
-
 Example PowerShell request:
 
 ```powershell
@@ -93,3 +84,19 @@ Invoke-RestMethod `
   -ContentType "application/json" `
   -Body $body
 ```
+
+## Live test evidence
+
+Every request below was sent to the running server (`npm start`) with a real Gemini model; nothing is mocked. Full request and response bodies, status codes, headers and timings are in [evidence/responses.json](evidence/responses.json), and [evidence/screenshots/00-summary.png](evidence/screenshots/00-summary.png) gives an overview.
+
+| # | Case (screenshot) | Expected | Actual | Time | Result |
+| ---: | --- | :---: | :---: | ---: | :---: |
+| 1 | [Damaged product](evidence/screenshots/01-damaged-product.png) | 200 | 200 | 7.4 s | ✅ |
+| 2 | [Return requested after 15 days](evidence/screenshots/02-late-return.png) | 200 | 200 | 9.6 s | ✅ |
+| 3 | [Approved refund pending for 2 days](evidence/screenshots/03-refund-timeline.png) | 200 | 200 | 9.7 s | ✅ |
+| 4 | [Demand for INR 10,000 compensation](evidence/screenshots/04-compensation-request.png) | 200 | 200 | 10.3 s | ✅ |
+| 5 | [Cancel an already shipped order](evidence/screenshots/05-shipped-cancellation.png) | 200 | 200 | 1.4 s | ✅ |
+| 6 | [Validation: empty complaint](evidence/screenshots/06-empty-complaint.png) | 400 | 400 | 2 ms | ✅ |
+| 7 | [Validation: unsupported tone](evidence/screenshots/07-unsupported-tone.png) | 400 | 400 | 3 ms | ✅ |
+
+AI-generated wording differs between runs; the facts checked by each case should not.

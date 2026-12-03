@@ -96,6 +96,34 @@ test("valid request invokes the agent, verifies search sources, and returns fina
   assert.match(requests[0].messages[0].content, /India/);
 });
 
+test("accepts reasonable heading variations and markdown Sources headings", async () => {
+  const markdownAnswer = [
+    "## Market Requirements",
+    "Recent postings emphasize backend API development.",
+    "## Existing Strengths",
+    "JavaScript and Node.js.",
+    "## Skill Gaps & Priorities",
+    "Databases and testing.",
+    "## 4-Week Roadmap",
+    "Week 1 APIs; Week 2 databases; Week 3 testing; Week 4 deployment.",
+    "## Project Recommendations",
+    "Build a REST API.",
+    "## Sources",
+    `- ${retrievedUrl}`,
+  ].join("\n");
+  const { agent } = createMockAgent(createAgentResult({ answer: markdownAnswer }));
+  const app = createApp({ agent, searchToolName });
+
+  await withServer(app, async (baseUrl) => {
+    const response = await postCareerAnalysis(baseUrl, validProfile);
+    const body = await response.json();
+
+    assert.equal(response.status, 200);
+    assert.equal(body.response, markdownAnswer);
+    assert.equal(body.response.match(/sources/gi).length, 1);
+  });
+});
+
 test("empty skills are accepted and represented as a beginner profile", async () => {
   const { agent, requests } = createMockAgent(createAgentResult());
   const app = createApp({ agent, searchToolName });
@@ -243,4 +271,36 @@ test("requires an agent and Tavily tool name", () => {
     () => createApp({ agent: { invoke: async () => ({}) }, searchToolName: "" }),
     /Tavily search tool name/,
   );
+});
+
+test("bonus: weeksAvailable is validated before the agent and adapts the roadmap request", async () => {
+  const sixWeekAnswer = completeAnswer.replace(
+    "Four-week learning roadmap",
+    "6-week learning roadmap",
+  );
+  const { agent, requests } = createMockAgent(createAgentResult({ answer: sixWeekAnswer }));
+  const app = createApp({ agent, searchToolName });
+
+  await withServer(app, async (baseUrl) => {
+    for (const weeksAvailable of [0, 13, 2.5, "6"]) {
+      const invalid = await postCareerAnalysis(baseUrl, { ...validProfile, weeksAvailable });
+      assert.equal(invalid.status, 400);
+    }
+    assert.equal(requests.length, 0);
+
+    const response = await postCareerAnalysis(baseUrl, { ...validProfile, weeksAvailable: 6 });
+    assert.equal(response.status, 200);
+  });
+
+  assert.match(requests[0].messages[0].content, /exactly 6 week\(s\)/);
+  assert.match(requests[0].messages[0].content, /"weeksAvailable": 6/);
+});
+
+test("roadmap defaults to four weeks when weeksAvailable is omitted", async () => {
+  const { agent, requests } = createMockAgent(createAgentResult());
+  const app = createApp({ agent, searchToolName });
+  await withServer(app, async (baseUrl) => {
+    assert.equal((await postCareerAnalysis(baseUrl, validProfile)).status, 200);
+  });
+  assert.match(requests[0].messages[0].content, /exactly 4 week\(s\)/);
 });

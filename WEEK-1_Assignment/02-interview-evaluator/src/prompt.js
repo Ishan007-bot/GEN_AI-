@@ -3,12 +3,23 @@ export function buildEvaluationPrompt({
   difficulty,
   question,
   candidateAnswer,
+  referenceAnswer,
 }) {
   const interviewData = JSON.stringify(
     { topic, difficulty, question, candidateAnswer },
     null,
     2,
   );
+
+  // The optional reference answer is trusted evaluator material, so it is kept
+  // in its own section, separate from the untrusted candidate data.
+  const referenceSection = referenceAnswer
+    ? [
+        "",
+        "Reference answer (provided by the interviewer; use it as the expected content when judging coverage and accuracy, but still credit other correct explanations):",
+        JSON.stringify({ referenceAnswer }),
+      ]
+    : [];
 
   return [
     "You are a fair technical interview evaluator. Assess the candidate's answer to the specific question, using the topic and difficulty to calibrate expectations.",
@@ -28,6 +39,8 @@ export function buildEvaluationPrompt({
     "Missing concepts: <specific gaps or misconceptions, or 'None significant'>",
     "Improved answer: <a concise, technically sound answer to the question>",
     "Follow-up: <one relevant question for the candidate>",
+    "",
+    ...referenceSection,
     "",
     "Interview data (JSON):",
     interviewData,

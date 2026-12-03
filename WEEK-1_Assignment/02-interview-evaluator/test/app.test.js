@@ -234,3 +234,42 @@ test("extracts string and text-block message content without exposing other bloc
 test("requires a model that supports invoke", () => {
   assert.throws(() => createApp({ llm: {} }), /invoke function/);
 });
+
+test("bonus: optional reference answer is validated and kept separate from candidate data", async () => {
+  let capturedPrompt;
+  const llm = {
+    invoke: async (prompt) => {
+      capturedPrompt = prompt;
+      return { content: "Score: 8/10" };
+    },
+  };
+  const app = createApp({ llm });
+
+  await withServer(app, async (baseUrl) => {
+    const blank = await postEvaluation(baseUrl, { ...validRequest, referenceAnswer: "  " });
+    assert.equal(blank.status, 400);
+    assert.equal(capturedPrompt, undefined);
+
+    const response = await postEvaluation(baseUrl, {
+      ...validRequest,
+      referenceAnswer: "A function plus its lexical scope.",
+    });
+    assert.equal(response.status, 200);
+  });
+
+  const referenceIndex = capturedPrompt.indexOf("Reference answer (provided by the interviewer");
+  const candidateIndex = capturedPrompt.indexOf("Interview data (JSON):");
+  assert.ok(referenceIndex > -1 && candidateIndex > referenceIndex);
+  assert.match(capturedPrompt, /A function plus its lexical scope\./);
+});
+
+test("without a reference answer the prompt has no reference section", async () => {
+  let capturedPrompt;
+  const app = createApp({
+    llm: { invoke: async (prompt) => ((capturedPrompt = prompt), { content: "ok" }) },
+  });
+  await withServer(app, async (baseUrl) => {
+    assert.equal((await postEvaluation(baseUrl, validRequest)).status, 200);
+  });
+  assert.doesNotMatch(capturedPrompt, /Reference answer/);
+});

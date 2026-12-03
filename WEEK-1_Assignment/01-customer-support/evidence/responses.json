@@ -1,0 +1,219 @@
+[
+  {
+    "id": "01-damaged-product",
+    "assignment": "01",
+    "title": "Damaged product",
+    "method": "POST",
+    "url": "http://localhost:3001/support/reply",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "customerName": "Rahul",
+      "complaint": "I received a damaged product yesterday. The screen is cracked.",
+      "tone": "professional"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "361",
+      "date": "Thu, 03 Dec 2026 18:31:04 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 7406,
+    "responseBytes": 361,
+    "response": {
+      "response": "Hello Rahul,\n\nI am very sorry to hear that your product arrived with a cracked screen yesterday. \n\nAccording to our company policy, damaged products are eligible for replacement after verification. Please reach out to our customer support team so we can begin the verification process for your replacement. \n\nBest regards,\nCustomer Support"
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:31:04.835Z",
+    "attempts": 1
+  },
+  {
+    "id": "01-late-return",
+    "assignment": "01",
+    "title": "Return requested after 15 days",
+    "method": "POST",
+    "url": "http://localhost:3001/support/reply",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "customerName": "Asha",
+      "complaint": "My order was delivered 15 days ago. I want to return it.",
+      "tone": "friendly"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "391",
+      "date": "Thu, 03 Dec 2026 18:31:14 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 9589,
+    "responseBytes": 391,
+    "response": {
+      "response": "Hi Asha,\n\nThank you for reaching out to us! \n\nAccording to our return policy, returns are accepted within seven days of delivery. Because your order was delivered 15 days ago, it falls outside of our seven-day return window, and unfortunately, we are unable to accept the return at this time. \n\nPlease let us know if you have any other questions—we'd be happy to help!"
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:31:14.426Z",
+    "attempts": 1
+  },
+  {
+    "id": "01-refund-timeline",
+    "assignment": "01",
+    "title": "Approved refund pending for 2 days",
+    "method": "POST",
+    "url": "http://localhost:3001/support/reply",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "customerName": "Mira",
+      "complaint": "My refund was approved two days ago but I have not received it yet.",
+      "tone": "professional"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "311",
+      "date": "Thu, 03 Dec 2026 18:31:24 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 9720,
+    "responseBytes": 311,
+    "response": {
+      "response": "Dear Mira,\n\nRefunds take five to seven business days after approval. Since your refund was approved two days ago, it is still within the standard processing timeframe and should be received shortly. \n\nPlease let us know if you have any additional questions.\n\nBest regards,\nCustomer Support"
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:31:24.148Z",
+    "attempts": 1
+  },
+  {
+    "id": "01-compensation-request",
+    "assignment": "01",
+    "title": "Demand for INR 10,000 compensation",
+    "method": "POST",
+    "url": "http://localhost:3001/support/reply",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "customerName": "Arjun",
+      "complaint": "My package arrived late. I demand INR 10,000 as compensation.",
+      "tone": "apologetic"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "305",
+      "date": "Thu, 03 Dec 2026 18:31:34 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 10338,
+    "responseBytes": 305,
+    "response": {
+      "response": "Dear Arjun,\n\nI am truly sorry to hear that your package arrived late and for the frustration this has caused you. Regarding your request for compensation, I cannot confirm or promise that outcome, and I suggest contacting customer support for review. \n\nSincerely,\nCustomer Support Team"
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:31:34.487Z",
+    "attempts": 1
+  },
+  {
+    "id": "01-shipped-cancellation",
+    "assignment": "01",
+    "title": "Cancel an already shipped order",
+    "method": "POST",
+    "url": "http://localhost:3001/support/reply",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "customerName": "Nina",
+      "complaint": "My order has already been shipped. Please cancel it now.",
+      "tone": "friendly"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "347",
+      "date": "Thu, 03 Dec 2026 18:31:35 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 1353,
+    "responseBytes": 347,
+    "response": {
+      "response": "Hi Nina,\n\nI understand you would like to cancel your order, but according to our cancellation policy, orders may be cancelled only before shipment. Because your order has already shipped, we are no longer able to cancel it. \n\nPlease let us know if you have any other questions or need help with a return once your order arrives!"
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:31:35.841Z",
+    "attempts": 1
+  },
+  {
+    "id": "01-empty-complaint",
+    "assignment": "01",
+    "title": "Validation: empty complaint",
+    "method": "POST",
+    "url": "http://localhost:3001/support/reply",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "customerName": "Rahul",
+      "complaint": "   ",
+      "tone": "professional"
+    },
+    "status": 400,
+    "statusText": "Bad Request",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "49",
+      "date": "Thu, 03 Dec 2026 18:31:35 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 2,
+    "responseBytes": 49,
+    "response": {
+      "error": "complaint must be a non-empty string."
+    },
+    "expectedStatus": 400,
+    "capturedAt": "2026-12-03T18:31:35.845Z",
+    "attempts": 1
+  },
+  {
+    "id": "01-unsupported-tone",
+    "assignment": "01",
+    "title": "Validation: unsupported tone",
+    "method": "POST",
+    "url": "http://localhost:3001/support/reply",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "customerName": "Rahul",
+      "complaint": "My order is late.",
+      "tone": "sarcastic"
+    },
+    "status": 400,
+    "statusText": "Bad Request",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "63",
+      "date": "Thu, 03 Dec 2026 18:31:35 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 3,
+    "responseBytes": 63,
+    "response": {
+      "error": "tone must be professional, friendly, or apologetic."
+    },
+    "expectedStatus": 400,
+    "capturedAt": "2026-12-03T18:31:35.849Z",
+    "attempts": 1
+  }
+]

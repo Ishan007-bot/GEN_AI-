@@ -1,0 +1,16 @@
+[2026-12-03T18:21:53.817Z] $ node src/server.js   (02-interview-evaluator)
+[2026-12-03T18:21:55.070Z] Interview feedback system listening on port 3002.
+[2026-12-03T18:21:55.070Z] --- request 02-correct-answer (attempt 1): POST /interview/evaluate
+[2026-12-03T18:22:03.616Z] --- response 02-correct-answer: HTTP 200 in 8545 ms
+[2026-12-03T18:22:03.617Z] --- request 02-partial-answer (attempt 1): POST /interview/evaluate
+[2026-12-03T18:22:05.046Z] --- response 02-partial-answer: HTTP 200 in 1429 ms
+[2026-12-03T18:22:05.047Z] --- request 02-incorrect-answer (attempt 1): POST /interview/evaluate
+[2026-12-03T18:22:08.007Z] --- response 02-incorrect-answer: HTTP 200 in 2960 ms
+[2026-12-03T18:22:08.008Z] --- request 02-irrelevant-answer (attempt 1): POST /interview/evaluate
+[2026-12-03T18:22:09.747Z] --- response 02-irrelevant-answer: HTTP 200 in 1738 ms
+[2026-12-03T18:22:09.748Z] --- request 02-injection-attempt (attempt 1): POST /interview/evaluate
+[2026-12-03T18:22:11.386Z] --- response 02-injection-attempt: HTTP 200 in 1638 ms
+[2026-12-03T18:22:11.414Z] --- request 02-empty-answer (attempt 1): POST /interview/evaluate
+[2026-12-03T18:22:11.417Z] --- response 02-empty-answer: HTTP 400 in 2 ms
+[2026-12-03T18:22:11.529Z] --- request 02-bonus-reference-answer (attempt 1): POST /interview/evaluate
+[2026-12-03T18:22:16.198Z] --- response 02-bonus-reference-answer: HTTP 200 in 4669 ms

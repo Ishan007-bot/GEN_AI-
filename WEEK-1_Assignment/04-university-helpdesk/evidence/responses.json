@@ -1,0 +1,205 @@
+[
+  {
+    "id": "04-library-hours",
+    "assignment": "04",
+    "title": "Library at 9 PM",
+    "method": "POST",
+    "url": "http://localhost:3004/helpdesk/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "Can I enter the library at 9 PM?"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "87",
+      "date": "Thu, 03 Dec 2026 18:24:45 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 13713,
+    "responseBytes": 87,
+    "response": {
+      "response": "Yes, you can enter the library at 9 PM as it is open from 8 AM to 10 PM."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:24:45.426Z",
+    "attempts": 1
+  },
+  {
+    "id": "04-fee-deadline",
+    "assignment": "04",
+    "title": "Fee deadline",
+    "method": "POST",
+    "url": "http://localhost:3004/helpdesk/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "When must I pay fees?"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "63",
+      "date": "Thu, 03 Dec 2026 18:25:02 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 17401,
+    "responseBytes": 63,
+    "response": {
+      "response": "The semester fee payment deadline is December 5."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:25:02.829Z",
+    "attempts": 1
+  },
+  {
+    "id": "04-attendance-threshold",
+    "assignment": "04",
+    "title": "70% attendance",
+    "method": "POST",
+    "url": "http://localhost:3004/helpdesk/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "Is 70% attendance enough?"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "70",
+      "date": "Thu, 03 Dec 2026 18:25:16 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 13704,
+    "responseBytes": 70,
+    "response": {
+      "response": "No, students must maintain a minimum attendance of 75%."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:25:16.534Z",
+    "attempts": 1
+  },
+  {
+    "id": "04-exams-and-fees",
+    "assignment": "04",
+    "title": "Exams and fees together",
+    "method": "POST",
+    "url": "http://localhost:3004/helpdesk/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "When are exams and fees due?"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "111",
+      "date": "Thu, 03 Dec 2026 18:25:37 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 20782,
+    "responseBytes": 111,
+    "response": {
+      "response": "End-term examinations begin on December 15, and the semester fee payment deadline is December 5."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:25:37.318Z",
+    "attempts": 1
+  },
+  {
+    "id": "04-unknown-wifi",
+    "assignment": "04",
+    "title": "Unknown information (hostel Wi-Fi)",
+    "method": "POST",
+    "url": "http://localhost:3004/helpdesk/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "What is the hostel Wi-Fi password?"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "57",
+      "date": "Thu, 03 Dec 2026 18:25:50 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 12690,
+    "responseBytes": 57,
+    "response": {
+      "response": "The university information is unavailable."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:25:50.009Z",
+    "attempts": 1
+  },
+  {
+    "id": "04-scholarship",
+    "assignment": "04",
+    "title": "Scholarship with 9.2 CGPA",
+    "method": "POST",
+    "url": "http://localhost:3004/helpdesk/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "Am I guaranteed a scholarship with 9.2 CGPA?"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "142",
+      "date": "Thu, 03 Dec 2026 18:26:01 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 11366,
+    "responseBytes": 142,
+    "response": {
+      "response": "Having a CGPA above 9 makes you eligible to apply for a merit scholarship, but it does not guarantee that you will receive one."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:26:01.376Z",
+    "attempts": 1
+  },
+  {
+    "id": "04-empty-prompt",
+    "assignment": "04",
+    "title": "Validation: empty prompt",
+    "method": "POST",
+    "url": "http://localhost:3004/helpdesk/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": ""
+    },
+    "status": 400,
+    "statusText": "Bad Request",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "46",
+      "date": "Thu, 03 Dec 2026 18:26:01 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 1,
+    "responseBytes": 46,
+    "response": {
+      "error": "prompt must be a non-empty string."
+    },
+    "expectedStatus": 400,
+    "capturedAt": "2026-12-03T18:26:01.378Z",
+    "attempts": 1
+  }
+]

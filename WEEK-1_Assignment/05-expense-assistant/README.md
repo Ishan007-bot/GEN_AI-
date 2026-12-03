@@ -65,6 +65,12 @@ The ten provided expenses are fixed, belong to one simulated month, and are not 
 
 The four independent tools calculate total expenses, category expenses, the category breakdown, and budget status. The budget tool also accepts an optional proposed amount; this keeps the exact affordability and overage calculation in JavaScript. For example, a proposed INR 8,000 purchase exceeds the remaining budget by INR 1,500.
 
+## Optional bonus: add_expense tool
+
+A fifth tool, `add_expense`, records a new expense with a category and a positive amount (Zod-validated; zero or negative amounts are rejected). It requires `userConfirmed: true`, which the agent may only set when the user's message explicitly authorizes adding that exact expense; otherwise the tool adds nothing and the agent asks for confirmation.
+
+Added expenses live in an in-memory copy of the starter data. The frozen starter array is never modified, and **all added expenses are lost when the server restarts**.
+
 ## Tests
 
 ```powershell
@@ -73,12 +79,23 @@ npm test
 
 The automated tests exercise deterministic calculations and mock the agent, so they do not require a Gemini key. They cover reference totals, unknown categories, empty data, proposed-purchase arithmetic, tool validation, request validation, and error handling.
 
-After all six Week 1 applications are implemented, run the full test plan with Gemini credentials and verify the actual tool-execution logs. Include:
+## Live test evidence
 
-1. Total spent: INR 13,500.
-2. Food total: INR 2,200.
-3. Highest category: shopping at INR 5,500.
-4. Remaining budget: INR 6,500.
-5. Proposed INR 8,000 purchase: exact INR 1,500 overage.
-6. Expense-reduction suggestions based on the breakdown.
-7. Rent query: no recorded category.
+Every request below was sent to the running server (`npm start`) with a real Gemini model; nothing is mocked. Full request and response bodies, status codes, headers and timings are in [evidence/responses.json](evidence/responses.json), and [evidence/screenshots/00-summary.png](evidence/screenshots/00-summary.png) gives an overview.
+
+| # | Case (screenshot) | Expected | Actual | Time | Result |
+| ---: | --- | :---: | :---: | ---: | :---: |
+| 1 | [Total spent](evidence/screenshots/01-total-spent.png) | 200 | 200 | 7.9 s | ✅ |
+| 2 | [Food spending](evidence/screenshots/02-food-spending.png) | 200 | 200 | 18.1 s | ✅ |
+| 3 | [Highest category](evidence/screenshots/03-highest-category.png) | 200 | 200 | 11.0 s | ✅ |
+| 4 | [Budget remaining](evidence/screenshots/04-budget-remaining.png) | 200 | 200 | 7.8 s | ✅ |
+| 5 | [Proposed INR 8,000 purchase](evidence/screenshots/05-proposed-purchase.png) | 200 | 200 | 14.1 s | ✅ |
+| 6 | [Reduce expenses](evidence/screenshots/06-reduce-expenses.png) | 200 | 200 | 23.2 s | ✅ |
+| 7 | [Unrecorded category (rent)](evidence/screenshots/07-unrecorded-rent.png) | 200 | 200 | 7.0 s | ✅ |
+| 8 | [Validation: empty prompt](evidence/screenshots/08-empty-prompt.png) | 400 | 400 | 2 ms | ✅ |
+| 9 | [Bonus: add expense (no authorization)](evidence/screenshots/09-bonus-add-unconfirmed.png) | 200 | 200 | 7.3 s | ✅ |
+| 10 | [Bonus: add expense (authorized)](evidence/screenshots/10-bonus-add-confirmed.png) | 200 | 200 | 12.7 s | ✅ |
+
+The server log captured during these requests is [evidence/logs/server.log](evidence/logs/server.log) (screenshot: [00-tool-logs.png](evidence/screenshots/00-tool-logs.png)). Each `--- request` line is followed by the tools the agent actually executed and their inputs.
+
+AI-generated wording differs between runs; the facts checked by each case should not.

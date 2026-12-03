@@ -39,6 +39,25 @@ test("lookup matches topic case and surrounding whitespace", () => {
   );
 });
 
+test("lookup resolves common topic paraphrases to the canonical topic", () => {
+  assert.equal(
+    lookupUniversityInformation("Exams"),
+    "End-term examinations begin on December 15.",
+  );
+  assert.equal(
+    lookupUniversityInformation("fee  deadline"),
+    "The semester fee payment deadline is December 5.",
+  );
+  assert.equal(
+    lookupUniversityInformation("library_hours"),
+    "The library is open from 8 AM to 10 PM.",
+  );
+  assert.match(
+    lookupUniversityInformation("late submissions"),
+    /10% per day/,
+  );
+});
+
 test("lookup reports unknown topics and rejects invalid direct inputs", () => {
   assert.match(
     lookupUniversityInformation("hostel Wi-Fi"),

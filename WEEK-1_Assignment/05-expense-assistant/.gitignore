@@ -3,3 +3,5 @@
 node_modules/
 coverage/
 *.log
+# Keep captured server logs that serve as tool-execution evidence
+!**/evidence/logs/*.log

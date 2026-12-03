@@ -122,9 +122,9 @@ export function filterProducts(
   }
   validateProductList(catalog);
 
-  const normalizedCategory = normalizeText(category);
+  const normalizedCategory = normalizeCategory(category);
   const matchingProducts = catalog.filter((product) => {
-    if (normalizeText(product.category) !== normalizedCategory) {
+    if (normalizeCategory(product.category) !== normalizedCategory) {
       return false;
     }
     if (maxPrice !== undefined && product.price > maxPrice) {
@@ -139,13 +139,42 @@ export function filterProducts(
     return true;
   });
 
-  return {
+  const result = {
     category: normalizedCategory,
     maxPrice,
     minRamGB,
     products: matchingProducts.map(copyProduct),
     currency: "INR",
   };
+  const availableCategories = [
+    ...new Set(catalog.map((product) => normalizeCategory(product.category))),
+  ];
+  if (!availableCategories.includes(normalizedCategory)) {
+    // Lets the agent retry with a real category instead of concluding that
+    // the store has no such products.
+    result.unknownCategory = true;
+    result.availableCategories = availableCategories;
+  }
+  return result;
+}
+
+// Maps singular/plural forms and common synonyms onto the catalogue's
+// category names, so "Laptops" or "notebook" still match "laptop".
+const CATEGORY_ALIASES = Object.freeze({
+  laptop: "laptop",
+  laptops: "laptop",
+  notebook: "laptop",
+  notebooks: "laptop",
+  accessory: "accessories",
+  accessories: "accessories",
+  "laptop accessories": "accessories",
+  "computer accessories": "accessories",
+  peripherals: "accessories",
+});
+
+export function normalizeCategory(category) {
+  const normalized = normalizeText(category);
+  return CATEGORY_ALIASES[normalized] ?? normalized;
 }
 
 export function checkStock(productName, catalog = products) {
@@ -161,4 +190,49 @@ export function checkStock(productName, catalog = products) {
     stock: product.stock,
     available: product.stock > 0,
   };
+}
+
+// Bonus: deterministic combined price and budget check for selected products.
+export function calculateCombinedPrice({ productNames, budget } = {}, catalog = products) {
+  if (
+    !Array.isArray(productNames) ||
+    productNames.length === 0 ||
+    productNames.some((name) => typeof name !== "string" || name.trim() === "")
+  ) {
+    throw new TypeError("productNames must be a non-empty array of product names.");
+  }
+  if (
+    budget !== undefined &&
+    (typeof budget !== "number" || !Number.isFinite(budget) || budget < 0)
+  ) {
+    throw new TypeError("budget must be a finite non-negative number.");
+  }
+
+  const items = [];
+  const notFound = [];
+  for (const name of productNames) {
+    const lookup = searchProduct(name, catalog);
+    if (lookup.found) {
+      const { name: productName, price, stock } = lookup.product;
+      items.push({ name: productName, price, stock, available: stock > 0 });
+    } else {
+      notFound.push(name.trim());
+    }
+  }
+
+  const total = items.reduce((sum, item) => sum + item.price, 0);
+  const result = {
+    items,
+    notFound,
+    total,
+    allAvailable: items.length > 0 && items.every((item) => item.available),
+    currency: "INR",
+  };
+  if (budget !== undefined) {
+    result.budget = budget;
+    result.withinBudget = total <= budget;
+    result.remainingBudget = Math.max(0, budget - total);
+    result.overBudgetBy = Math.max(0, total - budget);
+  }
+  return result;
 }

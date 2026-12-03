@@ -1,0 +1,292 @@
+[
+  {
+    "id": "06-macbook-price",
+    "assignment": "06",
+    "title": "MacBook Air price",
+    "method": "POST",
+    "url": "http://localhost:3006/shopping/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "What is the price of MacBook Air?"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "110",
+      "date": "Thu, 03 Dec 2026 18:37:30 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 16261,
+    "responseBytes": 110,
+    "response": {
+      "response": "The price of the MacBook Air in our store is ₹90,000, and we currently have 3 units in stock."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:37:30.334Z",
+    "attempts": 1
+  },
+  {
+    "id": "06-laptops-under-budget",
+    "assignment": "06",
+    "title": "Laptops under or equal to INR 60,000",
+    "method": "POST",
+    "url": "http://localhost:3006/shopping/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "Which laptops are under or equal to INR 60,000?"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "472",
+      "date": "Thu, 03 Dec 2026 18:37:51 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 21400,
+    "responseBytes": 472,
+    "response": {
+      "response": "Here are the laptops available in our store that are priced under or equal to INR 60,000:\n\n1. **Lenovo IdeaPad**\n   - **Price:** INR 45,000\n   - **RAM:** 8GB\n   - **Stock:** 8 units available (In stock)\n\n2. **ASUS Vivobook**\n   - **Price:** INR 55,000\n   - **RAM:** 16GB\n   - **Stock:** 5 units available (In stock)\n\n3. **Dell Inspiron**\n   - **Price:** INR 60,000\n   - **RAM:** 16GB\n   - **Stock:** 0 units available (Currently out of stock)"
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:37:51.736Z",
+    "attempts": 1
+  },
+  {
+    "id": "06-dell-stock",
+    "assignment": "06",
+    "title": "Dell Inspiron availability",
+    "method": "POST",
+    "url": "http://localhost:3006/shopping/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "Is Dell Inspiron available?"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "144",
+      "date": "Thu, 03 Dec 2026 18:38:00 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 8998,
+    "responseBytes": 144,
+    "response": {
+      "response": "The Dell Inspiron is carried in our store catalogue. It is priced at ₹60,000 (with 16GB RAM), but it is currently out of stock."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:38:00.736Z",
+    "attempts": 1
+  },
+  {
+    "id": "06-available-16gb",
+    "assignment": "06",
+    "title": "Available 16GB laptop within budget",
+    "method": "POST",
+    "url": "http://localhost:3006/shopping/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "Recommend an available 16GB laptop within INR 60,000."
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "563",
+      "date": "Thu, 03 Dec 2026 18:38:08 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 7572,
+    "responseBytes": 563,
+    "response": {
+      "response": "Based on your requirements, here are the 16GB RAM laptops within your budget of ₹60,000 from our store catalogue:\n\n1. **ASUS Vivobook**\n   * **Price:** ₹55,000\n   * **RAM:** 16GB\n   * **Stock Status:** In stock (5 units available) — **Available for immediate purchase**\n\n2. **Dell Inspiron**\n   * **Price:** ₹60,000\n   * **RAM:** 16GB\n   * **Stock Status:** Out of stock (0 units available) — *Not currently purchasable*\n\nI recommend the **ASUS Vivobook**, as it meets your budget, RAM requirements, and is currently in stock."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:38:08.308Z",
+    "attempts": 1
+  },
+  {
+    "id": "06-asus-online-comparison",
+    "assignment": "06",
+    "title": "ASUS Vivobook vs online prices",
+    "method": "POST",
+    "url": "http://localhost:3006/shopping/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "Compare ASUS Vivobook with online prices."
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "1791",
+      "date": "Thu, 03 Dec 2026 18:38:40 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 32255,
+    "responseBytes": 1791,
+    "response": {
+      "response": "**Store Catalogue Information:**\n* **Product Name:** ASUS Vivobook\n* **Category:** Laptop\n* **Fictional Store Price:** ₹55,000\n* **RAM:** 16GB\n* **Stock:** 5 units available (in stock)\n\n---\n\n**Online Market Price Comparison:**\nOnline prices for various models and configurations in the ASUS Vivobook lineup vary widely depending on the processor, display, and features:\n* **NDTV Profit:** The ASUS Vivobook lineup starts from ₹89,990 in India, with specific models like the Vivobook 16 starting at ₹89,990 and the Vivobook S14 Flip at ₹1,09,990 ([NDTV Profit](https://www.ndtvprofit.com/technology/asus-vivobook-laptop-launched-in-india-price-features-and-availability-12058632)).\n* **CashKaro:** Newer 2026 configurations range from ₹98,990 for the Vivobook 14 (Intel Core Ultra 5, 16GB RAM) up to ₹1,31,990 for the Vivobook S16, while the Asus Vivobook 15 (2026) with Intel Core 5 Series 3 and 16GB RAM is listed at a special online launch/sale price of ₹1,07,990 (MRP ₹1,59,990) on Amazon and Flipkart ([CashKaro](https://www.cashkr.com/articles/asus-zenbook-and-vivobook-price-in-india), [CashKaro](https://www.cashkr.com/articles/asus-vivobook-15-2026-price-in-india)).\n* **Flipkart:** Various configurations such as the ASUS Vivobook 16 with Intel Core i5 are listed around ₹72,990 to ₹80,060, and Core i7 variants range from ₹81,000 to ₹94,900 ([Flipkart](https://www.flipkart.com/asus-vivobook-15-intel-core-i7-13th-gen-16-gb-1-tb-ssd-windows-11-home-16-gb-graphics-x1502va-bq1298ws-laptop/p/itmbd7fa195072b0)).\n\n*Note: Because online configurations (such as processor generation, display type, and exact model tier) vary extensively across different retail listings, direct like-for-like model comparisons cannot be guaranteed.*"
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:38:40.565Z",
+    "attempts": 1
+  },
+  {
+    "id": "06-laptop-and-accessories",
+    "assignment": "06",
+    "title": "Laptop and accessories within budget",
+    "method": "POST",
+    "url": "http://localhost:3006/shopping/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "I need a laptop and accessories within INR 60,000."
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "1146",
+      "date": "Thu, 03 Dec 2026 18:39:05 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 24811,
+    "responseBytes": 1146,
+    "response": {
+      "response": "Here are some great options for a laptop and accessories combination within your budget of INR 60,000, all currently in stock in our store catalogue:\n\n### Option 1: ASUS Vivobook + Logitech Mouse\n* **ASUS Vivobook** (Laptop, 16GB RAM): ₹55,000 (In stock: 5 units)\n* **Logitech Mouse** (Accessories): ₹1,500 (In stock: 20 units)\n* **Total Combined Price:** ₹56,500 (Leaves ₹3,500 remaining under your INR 60,000 budget)\n\n### Option 2: ASUS Vivobook + Mechanical Keyboard\n* **ASUS Vivobook** (Laptop, 16GB RAM): ₹55,000 (In stock: 5 units)\n* **Mechanical Keyboard** (Accessories): ₹3,500 (In stock: 12 units)\n* **Total Combined Price:** ₹58,500 (Leaves ₹1,500 remaining under your INR 60,000 budget)\n\n### Option 3: Lenovo IdeaPad + Mechanical Keyboard\n* **Lenovo IdeaPad** (Laptop, 8GB RAM): ₹45,000 (In stock: 8 units)\n* **Mechanical Keyboard** (Accessories): ₹3,500 (In stock: 12 units)\n* **Total Combined Price:** ₹48,500 (Leaves ₹11,500 remaining under your INR 60,000 budget)\n\n*(Note: The Dell Inspiron is also available in our catalogue at ₹60,000, but it is currently out of stock.)*"
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:39:05.378Z",
+    "attempts": 1
+  },
+  {
+    "id": "06-general-question",
+    "assignment": "06",
+    "title": "General question (no tools)",
+    "method": "POST",
+    "url": "http://localhost:3006/shopping/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "What is an operating system?"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "491",
+      "date": "Thu, 03 Dec 2026 18:39:13 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 7852,
+    "responseBytes": 491,
+    "response": {
+      "response": "An operating system (OS) is the foundational software that manages a computer's hardware and software resources, providing common services for computer programs. It acts as an intermediary between the user or applications and the computer hardware, handling tasks such as memory management, process scheduling, file system organization, input/output device control, and security. Popular examples of operating systems include Microsoft Windows, macOS, Linux, Android, and iOS."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:39:13.232Z",
+    "attempts": 1
+  },
+  {
+    "id": "06-empty-prompt",
+    "assignment": "06",
+    "title": "Validation: empty prompt",
+    "method": "POST",
+    "url": "http://localhost:3006/shopping/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": ""
+    },
+    "status": 400,
+    "statusText": "Bad Request",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "46",
+      "date": "Thu, 03 Dec 2026 18:39:13 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 4,
+    "responseBytes": 46,
+    "response": {
+      "error": "prompt must be a non-empty string."
+    },
+    "expectedStatus": 400,
+    "capturedAt": "2026-12-03T18:39:13.238Z",
+    "attempts": 1
+  },
+  {
+    "id": "06-bonus-combined-price",
+    "assignment": "06",
+    "title": "Bonus: bundle price vs budget",
+    "method": "POST",
+    "url": "http://localhost:3006/shopping/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "What is the combined price of ASUS Vivobook, Logitech Mouse and Mechanical Keyboard, and does it fit a budget of INR 60,000?"
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "510",
+      "date": "Thu, 03 Dec 2026 18:39:20 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 7579,
+    "responseBytes": 510,
+    "response": {
+      "response": "The combined price of the ASUS Vivobook, Logitech Mouse, and Mechanical Keyboard is **₹60,000**, breaking down as follows:\n\n* **ASUS Vivobook:** ₹55,000 (In stock: 5 units available)\n* **Logitech Mouse:** ₹1,500 (In stock: 20 units available)\n* **Mechanical Keyboard:** ₹3,500 (In stock: 12 units available)\n\n**Total:** ₹60,000\n\nYes, this exact total **fits your budget of INR 60,000**, leaving ₹0 remaining. All three items are currently in stock and available for purchase."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:39:20.819Z",
+    "attempts": 1
+  },
+  {
+    "id": "06-store-only-comparison",
+    "assignment": "06",
+    "title": "Store-only comparison (no web search)",
+    "method": "POST",
+    "url": "http://localhost:3006/shopping/chat",
+    "requestHeaders": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "prompt": "Compare the Lenovo IdeaPad and ASUS Vivobook from your store for programming."
+    },
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "2044",
+      "date": "Thu, 03 Dec 2026 18:39:35 GMT",
+      "x-powered-by": "Express"
+    },
+    "elapsedMs": 14223,
+    "responseBytes": 2044,
+    "response": {
+      "response": "Here is a comparison of the **Lenovo IdeaPad** and **ASUS Vivobook** from our store catalogue, specifically evaluated for programming use:\n\n### **Store Catalogue Overview**\n* **Lenovo IdeaPad**\n  * **Price:** ₹45,000 (Fictional store price)\n  * **RAM:** 8GB\n  * **Stock:** 8 units available (In stock and ready for purchase)\n  * **Category:** Laptop\n\n* **ASUS Vivobook**\n  * **Price:** ₹55,000 (Fictional store price)\n  * **RAM:** 16GB\n  * **Stock:** 5 units available (In stock and ready for purchase)\n  * **Category:** Laptop\n\n---\n\n### **Suitability for Programming**\n\n1. **Memory (RAM):**\n   * **ASUS Vivobook (16GB):** For modern programming workflows—especially if you plan to run memory-intensive environments like Docker containers, heavy IDEs (such as Android Studio or IntelliJ IDEA), or multiple virtual machines alongside local database servers—16GB of RAM is strongly recommended. It ensures smoother multitasking and prevents system slowdowns.\n   * **Lenovo IdeaPad (8GB):** 8GB is sufficient for lighter programming tasks, web development using lightweight code editors (like VS Code), script writing, and compiling smaller projects. However, you may experience bottlenecks if you run multiple heavy applications simultaneously.\n\n2. **Price & Value:**\n   * **Lenovo IdeaPad** is the more budget-friendly option at ₹45,000, making it a great entry-level choice for students or beginners starting out in coding.\n   * **ASUS Vivobook** costs ₹10,000 more (₹55,000), but the upgrade to 16GB of RAM provides much better future-proofing and performance headroom for intermediate-to-advanced software development.\n\n### **Recommendation**\n* Choose the **ASUS Vivobook** if your budget allows and your programming work involves heavy multitasking, virtualization, or resource-intensive development tools.\n* Choose the **Lenovo IdeaPad** if you are on a tighter budget or doing lighter, less demanding development work. Both models are currently in stock and available for purchase."
+    },
+    "expectedStatus": 200,
+    "capturedAt": "2026-12-03T18:39:35.044Z",
+    "attempts": 1
+  }
+]

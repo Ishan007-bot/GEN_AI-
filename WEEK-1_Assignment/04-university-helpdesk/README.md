@@ -67,11 +67,20 @@ npm test
 
 The automated tests use a mock agent and local tool calls; they do not require Gemini credentials. They cover topic lookup, Zod input validation, request validation, final-message extraction, empty responses, and upstream errors.
 
-After all six Week 1 applications are implemented, run the complete test plan with Gemini credentials and verify the actual tool-execution logs. Include:
+## Live test evidence
 
-1. Library hours / entering at 9 PM.
-2. Semester fee deadline.
-3. Attendance of 70% versus the 75% minimum.
-4. Combined examination and fees question (multiple tool calls).
-5. Unknown hostel Wi-Fi information (unavailable, no guessing).
-6. CGPA 9.2 (eligible to apply, not guaranteed).
+Every request below was sent to the running server (`npm start`) with a real Gemini model; nothing is mocked. Full request and response bodies, status codes, headers and timings are in [evidence/responses.json](evidence/responses.json), and [evidence/screenshots/00-summary.png](evidence/screenshots/00-summary.png) gives an overview.
+
+| # | Case (screenshot) | Expected | Actual | Time | Result |
+| ---: | --- | :---: | :---: | ---: | :---: |
+| 1 | [Library at 9 PM](evidence/screenshots/01-library-hours.png) | 200 | 200 | 13.7 s | ✅ |
+| 2 | [Fee deadline](evidence/screenshots/02-fee-deadline.png) | 200 | 200 | 17.4 s | ✅ |
+| 3 | [70% attendance](evidence/screenshots/03-attendance-threshold.png) | 200 | 200 | 13.7 s | ✅ |
+| 4 | [Exams and fees together](evidence/screenshots/04-exams-and-fees.png) | 200 | 200 | 20.8 s | ✅ |
+| 5 | [Unknown information (hostel Wi-Fi)](evidence/screenshots/05-unknown-wifi.png) | 200 | 200 | 12.7 s | ✅ |
+| 6 | [Scholarship with 9.2 CGPA](evidence/screenshots/06-scholarship.png) | 200 | 200 | 11.4 s | ✅ |
+| 7 | [Validation: empty prompt](evidence/screenshots/07-empty-prompt.png) | 400 | 400 | 1 ms | ✅ |
+
+The server log captured during these requests is [evidence/logs/server.log](evidence/logs/server.log) (screenshot: [00-tool-logs.png](evidence/screenshots/00-tool-logs.png)). Each `--- request` line is followed by the tools the agent actually executed and their inputs.
+
+AI-generated wording differs between runs; the facts checked by each case should not.

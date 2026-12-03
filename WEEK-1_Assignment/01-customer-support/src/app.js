@@ -14,7 +14,7 @@ function validateSupportRequest(body) {
     }
   }
 
-  if (typeof body.tone !== "string" || !ALLOWED_TONES.has(body.tone.trim())) {
+  if (typeof body.tone !== "string" || !ALLOWED_TONES.has(body.tone.trim().toLowerCase())) {
     return "tone must be professional, friendly, or apologetic.";
   }
 
@@ -42,7 +42,7 @@ export function createApp({ generateReply }) {
     const prompt = buildSupportPrompt({
       customerName: req.body.customerName.trim(),
       complaint: req.body.complaint.trim(),
-      tone: req.body.tone.trim(),
+      tone: req.body.tone.trim().toLowerCase(),
     });
 
     try {

@@ -44,7 +44,11 @@ function createAgent(messagesOrError) {
 
 test("internal catalogue request returns the final answer without web-search requirements", async () => {
   const { agent, requests } = createAgent([
-    { type: "tool", name: "search_product", content: '{"price":90000}' },
+    {
+      type: "tool",
+      name: "search_product",
+      content: '{"name":"MacBook Air","price":90000}',
+    },
     { type: "ai", content: "The MacBook Air costs INR 90,000 in our store." },
   ]);
   const app = createApp({ agent, searchToolName });
@@ -60,6 +64,33 @@ test("internal catalogue request returns the final answer without web-search req
   });
 
   assert.match(requests[0].messages[0].content, /MacBook Air/);
+});
+
+test("catalogue-only comparisons do not require a web search", async () => {
+  const { agent } = createAgent([
+    {
+      type: "tool",
+      name: "search_product",
+      content: '{"found":true,"product":{"name":"Lenovo IdeaPad","price":45000}}',
+    },
+    {
+      type: "tool",
+      name: "search_product",
+      content: '{"found":true,"product":{"name":"ASUS Vivobook","price":55000}}',
+    },
+    {
+      type: "ai",
+      content: "The ASUS Vivobook has 16GB RAM; the Lenovo IdeaPad is cheaper.",
+    },
+  ]);
+  const app = createApp({ agent, searchToolName });
+
+  await withServer(app, async (baseUrl) => {
+    const response = await postShoppingQuestion(baseUrl, {
+      prompt: "Compare the Lenovo IdeaPad and ASUS Vivobook for programming.",
+    });
+    assert.equal(response.status, 200);
+  });
 });
 
 test("external citations must come from Tavily results", async () => {
@@ -92,8 +123,59 @@ test("external citations must come from Tavily results", async () => {
   });
 });
 
+test("comparison must execute Tavily and verify named products with internal tools", async () => {
+  const missingInternalResult = createAgent([
+    {
+      type: "tool",
+      name: searchToolName,
+      content: JSON.stringify([{ url: retrievedUrl }]),
+    },
+    { type: "ai", content: `Comparison details. ${retrievedUrl}` },
+  ]);
+  const app = createApp({
+    agent: missingInternalResult.agent,
+    searchToolName,
+  });
+
+  await withServer(app, async (baseUrl) => {
+    const response = await postShoppingQuestion(baseUrl, {
+      prompt: "Compare the ASUS Vivobook with online prices.",
+    });
+    assert.equal(response.status, 502);
+    assert.match((await response.json()).error, /verify the requested product/i);
+  });
+});
+
+test("market-research requests cannot return answers without Tavily execution", async () => {
+  const { agent } = createAgent([
+    {
+      type: "tool",
+      name: "search_product",
+      content: JSON.stringify({
+        found: true,
+        product: { name: "ASUS Vivobook", price: 55000 },
+      }),
+    },
+    { type: "ai", content: "Store and online prices vary." },
+  ]);
+  const app = createApp({ agent, searchToolName });
+
+  await withServer(app, async (baseUrl) => {
+    const response = await postShoppingQuestion(baseUrl, {
+      prompt: "Compare the ASUS Vivobook with online prices.",
+    });
+    assert.equal(response.status, 502);
+    assert.match((await response.json()).error, /external market information/i);
+  });
+});
+
 test("appends retrieved sources when the agent omits citation links", async () => {
   const { agent } = createAgent([
+    {
+      type: "tool",
+      name: "search_product",
+      content: JSON.stringify({ name: "Laptop", price: 55000 }),
+    },
     {
       type: "tool",
       name: searchToolName,
@@ -170,7 +252,14 @@ test("malformed JSON receives a JSON 400 response", async () => {
 test("empty AI output and upstream failures return 502", async () => {
   const cases = [
     {
-      messages: [{ type: "ai", content: " " }],
+      messages: [
+        {
+          type: "tool",
+          name: "search_product",
+          content: JSON.stringify({ name: "Laptop", price: 55000 }),
+        },
+        { type: "ai", content: " " },
+      ],
       expected: /usable shopping answer/i,
     },
     {

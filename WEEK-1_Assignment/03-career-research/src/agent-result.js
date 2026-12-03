@@ -1,15 +1,36 @@
+// Each required section is matched by a tolerant pattern so harmless wording
+// changes from the model ("4-Week Roadmap", "Skill Gaps & Priorities") do not
+// turn a complete answer into a 502.
 const REQUIRED_SECTIONS = [
-  "Current market requirements",
-  "Existing strengths",
-  "Skill gaps and priorities",
-  "Four-week learning roadmap",
-  "Project recommendations",
+  /(current\s+)?market\s+requirements/i,
+  /(existing|current)\s+strengths/i,
+  /skill\s+gaps/i,
+  /\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)[\s-]*weeks?\s+(learning\s+)?(roadmap|plan)|learning\s+roadmap/i,
+  /project\s+recommendations|recommended\s+projects/i,
 ];
+
+const SOURCES_HEADING = /^\s*(?:#{1,6}\s*|\*\*)?sources\b/im;
 
 function messageType(message) {
   return typeof message?.getType === "function"
     ? message.getType()
     : message?.type;
+}
+
+// One log-safe line per tool call the agent made, e.g.
+// `tavily_search args={"query":"backend developer jobs India"}`.
+export function describeToolCalls(result) {
+  if (!Array.isArray(result?.messages)) {
+    return [];
+  }
+
+  return result.messages
+    .filter((message) => messageType(message) === "ai")
+    .flatMap((message) => message.tool_calls ?? [])
+    .map((call) => {
+      const args = JSON.stringify(call.args ?? {}).replace(/[\r\n]/g, " ").slice(0, 300);
+      return `${call.name} args=${args}`;
+    });
 }
 
 export function getSearchToolResults(result, toolName) {
@@ -24,9 +45,18 @@ export function getSearchToolResults(result, toolName) {
 
 function collectUrls(value, urls) {
   if (typeof value === "string") {
+    try {
+      const parsedJson = JSON.parse(value);
+      if (parsedJson !== null && typeof parsedJson === "object") {
+        collectUrls(parsedJson, urls);
+      }
+    } catch {
+      // Tool output is often plain text rather than JSON.
+    }
+
     const candidates = value.match(/https?:\/\/[^\s<>"'`]+/gi) ?? [];
     for (const candidate of candidates) {
-      const trimmed = candidate.replace(/[),.;!?}\]]+$/g, "");
+      const trimmed = candidate.replace(/[),.;!?}\]*]+$/g, "");
       try {
         const parsed = new URL(trimmed);
         if (parsed.protocol === "https:" || parsed.protocol === "http:") {
@@ -34,15 +64,6 @@ function collectUrls(value, urls) {
         }
       } catch {
         // Ignore text that only resembles a URL.
-      }
-
-      try {
-        const parsedJson = JSON.parse(value);
-        if (parsedJson !== value) {
-          collectUrls(parsedJson, urls);
-        }
-      } catch {
-        // Tool output is often plain text rather than JSON.
       }
     }
 
@@ -111,9 +132,7 @@ export function extractFinalAnswer(result) {
 }
 
 export function hasRequiredSections(answer) {
-  return REQUIRED_SECTIONS.every((section) =>
-    answer.toLowerCase().includes(section.toLowerCase()),
-  );
+  return REQUIRED_SECTIONS.every((section) => section.test(answer));
 }
 
 export function verifyAndAppendSources(answer, retrievedUrls) {
@@ -126,7 +145,7 @@ export function verifyAndAppendSources(answer, retrievedUrls) {
     }
   }
 
-  if (/^sources\s*:/im.test(answer)) {
+  if (SOURCES_HEADING.test(answer) && answerUrls.size > 0) {
     return answer;
   }
 

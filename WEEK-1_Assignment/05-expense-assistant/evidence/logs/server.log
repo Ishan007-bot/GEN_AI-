@@ -1,0 +1,31 @@
+[2026-12-03T18:26:01.386Z] $ node src/server.js   (05-expense-assistant)
+[2026-12-03T18:26:02.692Z] Expense assistant listening on port 3005.
+[2026-12-03T18:26:02.692Z] --- request 05-total-spent (attempt 1): POST /expenses/chat
+[2026-12-03T18:26:04.148Z] Expense tool executed: get_total_expenses input={}
+[2026-12-03T18:26:10.603Z] --- response 05-total-spent: HTTP 200 in 7912 ms
+[2026-12-03T18:26:10.604Z] --- request 05-food-spending (attempt 1): POST /expenses/chat
+[2026-12-03T18:26:23.103Z] Expense tool executed: get_category_expenses input={"category":"food"}
+[2026-12-03T18:26:28.720Z] --- response 05-food-spending: HTTP 200 in 18116 ms
+[2026-12-03T18:26:28.721Z] --- request 05-highest-category (attempt 1): POST /expenses/chat
+[2026-12-03T18:26:33.966Z] Expense tool executed: get_expense_breakdown input={}
+[2026-12-03T18:26:39.674Z] --- response 05-highest-category: HTTP 200 in 10953 ms
+[2026-12-03T18:26:39.676Z] --- request 05-budget-remaining (attempt 1): POST /expenses/chat
+[2026-12-03T18:26:42.035Z] Expense tool executed: get_budget_status input={}
+[2026-12-03T18:26:47.457Z] --- response 05-budget-remaining: HTTP 200 in 7781 ms
+[2026-12-03T18:26:47.458Z] --- request 05-proposed-purchase (attempt 1): POST /expenses/chat
+[2026-12-03T18:26:54.625Z] Expense tool executed: get_budget_status input={"proposedAmount":8000}
+[2026-12-03T18:27:01.591Z] --- response 05-proposed-purchase: HTTP 200 in 14133 ms
+[2026-12-03T18:27:01.592Z] --- request 05-reduce-expenses (attempt 1): POST /expenses/chat
+[2026-12-03T18:27:14.624Z] Expense tool executed: get_expense_breakdown input={}
+[2026-12-03T18:27:24.788Z] --- response 05-reduce-expenses: HTTP 200 in 23195 ms
+[2026-12-03T18:27:24.789Z] --- request 05-unrecorded-rent (attempt 1): POST /expenses/chat
+[2026-12-03T18:27:30.912Z] Expense tool executed: get_category_expenses input={"category":"rent"}
+[2026-12-03T18:27:31.798Z] --- response 05-unrecorded-rent: HTTP 200 in 7009 ms
+[2026-12-03T18:27:31.800Z] --- request 05-empty-prompt (attempt 1): POST /expenses/chat
+[2026-12-03T18:27:31.802Z] --- response 05-empty-prompt: HTTP 400 in 2 ms
+[2026-12-03T18:27:31.803Z] --- request 05-bonus-add-unconfirmed (attempt 1): POST /expenses/chat
+[2026-12-03T18:27:38.262Z] Expense tool executed: add_expense input={"category":"food","amount":500,"userConfirmed":false}
+[2026-12-03T18:27:39.110Z] --- response 05-bonus-add-unconfirmed: HTTP 200 in 7306 ms
+[2026-12-03T18:27:39.112Z] --- request 05-bonus-add-confirmed (attempt 1): POST /expenses/chat
+[2026-12-03T18:27:46.848Z] Expense tool executed: add_expense input={"category":"food","amount":500,"userConfirmed":true}
+[2026-12-03T18:27:51.773Z] --- response 05-bonus-add-confirmed: HTTP 200 in 12661 ms

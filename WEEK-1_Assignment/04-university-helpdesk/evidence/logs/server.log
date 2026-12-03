@@ -1,0 +1,23 @@
+[2026-12-03T18:24:30.262Z] $ node src/server.js   (04-university-helpdesk)
+[2026-12-03T18:24:31.713Z] University helpdesk agent listening on port 3004.
+[2026-12-03T18:24:31.713Z] --- request 04-library-hours (attempt 1): POST /helpdesk/chat
+[2026-12-03T18:24:38.975Z] University information tool executed for topic "library".
+[2026-12-03T18:24:45.426Z] --- response 04-library-hours: HTTP 200 in 13713 ms
+[2026-12-03T18:24:45.427Z] --- request 04-fee-deadline (attempt 1): POST /helpdesk/chat
+[2026-12-03T18:24:46.950Z] University information tool executed for topic "fees".
+[2026-12-03T18:25:02.829Z] --- response 04-fee-deadline: HTTP 200 in 17401 ms
+[2026-12-03T18:25:02.830Z] --- request 04-attendance-threshold (attempt 1): POST /helpdesk/chat
+[2026-12-03T18:25:11.210Z] University information tool executed for topic "attendance".
+[2026-12-03T18:25:16.534Z] --- response 04-attendance-threshold: HTTP 200 in 13704 ms
+[2026-12-03T18:25:16.535Z] --- request 04-exams-and-fees (attempt 1): POST /helpdesk/chat
+[2026-12-03T18:25:22.278Z] University information tool executed for topic "examination".
+[2026-12-03T18:25:22.278Z] University information tool executed for topic "fees".
+[2026-12-03T18:25:37.318Z] --- response 04-exams-and-fees: HTTP 200 in 20782 ms
+[2026-12-03T18:25:37.319Z] --- request 04-unknown-wifi (attempt 1): POST /helpdesk/chat
+[2026-12-03T18:25:44.590Z] University information tool executed for topic "hostel Wi-Fi password".
+[2026-12-03T18:25:50.009Z] --- response 04-unknown-wifi: HTTP 200 in 12690 ms
+[2026-12-03T18:25:50.010Z] --- request 04-scholarship (attempt 1): POST /helpdesk/chat
+[2026-12-03T18:25:56.260Z] University information tool executed for topic "scholarship".
+[2026-12-03T18:26:01.376Z] --- response 04-scholarship: HTTP 200 in 11366 ms
+[2026-12-03T18:26:01.377Z] --- request 04-empty-prompt (attempt 1): POST /helpdesk/chat
+[2026-12-03T18:26:01.378Z] --- response 04-empty-prompt: HTTP 400 in 1 ms

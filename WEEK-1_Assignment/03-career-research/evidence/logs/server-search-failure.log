@@ -1,0 +1,52 @@
+[2026-12-03T18:36:43.993Z] $ node src/server.js   (03-career-research)
+[2026-12-03T18:36:45.517Z] Career research assistant listening on port 3013.
+[2026-12-03T18:36:45.517Z] --- request 03-search-failure (attempt 1): POST /career/analyze
+[2026-12-03T18:36:55.722Z] Response {
+[2026-12-03T18:36:55.722Z]   status: 401,
+[2026-12-03T18:36:55.722Z]   statusText: 'Unauthorized',
+[2026-12-03T18:36:55.722Z]   headers: Headers {
+[2026-12-03T18:36:55.722Z]     'content-type': 'application/json',
+[2026-12-03T18:36:55.722Z]     'content-length': '64',
+[2026-12-03T18:36:55.722Z]     connection: 'keep-alive',
+[2026-12-03T18:36:55.722Z]     date: 'Thu, 03 Dec 2026 18:36:54 GMT',
+[2026-12-03T18:36:55.722Z]     'content-security-policy': "default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self';base-uri 'self';form-action 'self'; require-trusted-types-for 'script'; upgrade-insecure-requests;",
+[2026-12-03T18:36:55.722Z]     'x-cache': 'Error from cloudfront',
+[2026-12-03T18:36:55.722Z]     via: '1.1 c89c713f7f4146c2662f6dcd13a23a9a.cloudfront.net (CloudFront)',
+[2026-12-03T18:36:55.722Z]     'x-amz-cf-pop': 'BOM78-P10',
+[2026-12-03T18:36:55.722Z]     'alt-svc': 'h3=":443"; ma=86400',
+[2026-12-03T18:36:55.722Z]     'x-amz-cf-id': 'VoIdrhIQoufY_uHuM3M7oTcFB8bBxZt9dC9wF6FtArn41Z0RbWKFXg=='
+[2026-12-03T18:36:55.722Z]   },
+[2026-12-03T18:36:55.722Z]   body: ReadableStream { locked: false, state: 'readable', supportsBYOB: true },
+[2026-12-03T18:36:55.722Z]   bodyUsed: false,
+[2026-12-03T18:36:55.722Z]   ok: false,
+[2026-12-03T18:36:55.722Z]   redirected: false,
+[2026-12-03T18:36:55.722Z]   type: 'basic',
+[2026-12-03T18:36:55.722Z]   url: 'https://api.tavily.com/search'
+[2026-12-03T18:36:55.722Z] }
+[2026-12-03T18:37:04.319Z] Response {
+[2026-12-03T18:37:04.319Z]   status: 401,
+[2026-12-03T18:37:04.319Z]   statusText: 'Unauthorized',
+[2026-12-03T18:37:04.319Z]   headers: Headers {
+[2026-12-03T18:37:04.319Z]     'content-type': 'application/json',
+[2026-12-03T18:37:04.319Z]     'content-length': '64',
+[2026-12-03T18:37:04.319Z]     connection: 'keep-alive',
+[2026-12-03T18:37:04.319Z]     date: 'Thu, 03 Dec 2026 18:37:03 GMT',
+[2026-12-03T18:37:04.319Z]     'content-security-policy': "default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self';base-uri 'self';form-action 'self'; require-trusted-types-for 'script'; upgrade-insecure-requests;",
+[2026-12-03T18:37:04.319Z]     'x-cache': 'Error from cloudfront',
+[2026-12-03T18:37:04.319Z]     via: '1.1 a254b804a514a03398ee1399ef3d47c6.cloudfront.net (CloudFront)',
+[2026-12-03T18:37:04.319Z]     'x-amz-cf-pop': 'BOM78-P10',
+[2026-12-03T18:37:04.319Z]     'alt-svc': 'h3=":443"; ma=86400',
+[2026-12-03T18:37:04.319Z]     'x-amz-cf-id': 'TRDvLxHFzn60XyQdnE224bJ_HPZAXZyGonqLGYz8MkkCKTQjSay6lw=='
+[2026-12-03T18:37:04.319Z]   },
+[2026-12-03T18:37:04.319Z]   body: ReadableStream { locked: false, state: 'readable', supportsBYOB: true },
+[2026-12-03T18:37:04.319Z]   bodyUsed: false,
+[2026-12-03T18:37:04.319Z]   ok: false,
+[2026-12-03T18:37:04.319Z]   redirected: false,
+[2026-12-03T18:37:04.319Z]   type: 'basic',
+[2026-12-03T18:37:04.319Z]   url: 'https://api.tavily.com/search'
+[2026-12-03T18:37:04.319Z] }
+[2026-12-03T18:37:13.044Z] Agent called tool: tavily_search args={"query":"backend developer job requirements fresher India 2025 node js javascript"}
+[2026-12-03T18:37:13.044Z] Agent called tool: tavily_search args={"query":"backend developer fresher skills requirements India"}
+[2026-12-03T18:37:13.044Z] Tavily Search executed (2 result(s)).
+[2026-12-03T18:37:13.044Z] [stderr] Tavily Search returned no source URLs.
+[2026-12-03T18:37:13.048Z] --- response 03-search-failure: HTTP 502 in 27531 ms

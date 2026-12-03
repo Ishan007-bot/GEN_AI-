@@ -1,0 +1,26 @@
+[2026-12-03T18:35:11.102Z] $ node src/server.js   (03-career-research)
+[2026-12-03T18:35:12.187Z] Career research assistant listening on port 3003.
+[2026-12-03T18:35:12.187Z] --- request 03-frontend-india (attempt 1): POST /career/analyze
+[2026-12-03T18:35:27.164Z] Agent called tool: tavily_search args={"query":"Frontend Developer jobs fresher skills requirements India"}
+[2026-12-03T18:35:27.164Z] Tavily Search executed (1 result(s)).
+[2026-12-03T18:35:27.175Z] --- response 03-frontend-india: HTTP 200 in 14987 ms
+[2026-12-03T18:35:27.178Z] --- request 03-backend-india (attempt 1): POST /career/analyze
+[2026-12-03T18:35:53.858Z] Agent called tool: tavily_search args={"query":"backend developer entry level skills requirements India 2024 2025"}
+[2026-12-03T18:35:53.858Z] Tavily Search executed (1 result(s)).
+[2026-12-03T18:35:53.860Z] --- response 03-backend-india: HTTP 200 in 26681 ms
+[2026-12-03T18:35:53.861Z] --- request 03-ai-engineer-beginner (attempt 1): POST /career/analyze
+[2026-12-03T18:36:10.552Z] Agent called tool: tavily_search args={"query":"AI Engineer jobs requirements India fresher skills"}
+[2026-12-03T18:36:10.552Z] Tavily Search executed (1 result(s)).
+[2026-12-03T18:36:10.554Z] --- response 03-ai-engineer-beginner: HTTP 200 in 16693 ms
+[2026-12-03T18:36:10.555Z] --- request 03-backend-singapore (attempt 1): POST /career/analyze
+[2026-12-03T18:36:27.888Z] Agent called tool: tavily_search args={"query":"junior backend developer jobs Singapore requirements Node.js JavaScript"}
+[2026-12-03T18:36:27.888Z] Tavily Search executed (1 result(s)).
+[2026-12-03T18:36:27.891Z] --- response 03-backend-singapore: HTTP 200 in 17336 ms
+[2026-12-03T18:36:27.894Z] --- request 03-missing-role (attempt 1): POST /career/analyze
+[2026-12-03T18:36:27.899Z] --- response 03-missing-role: HTTP 400 in 5 ms
+[2026-12-03T18:36:27.902Z] --- request 03-bonus-six-weeks (attempt 1): POST /career/analyze
+[2026-12-03T18:36:43.975Z] Agent called tool: tavily_search args={"query":"Data Analyst job requirements skills India 2025 entry level"}
+[2026-12-03T18:36:43.975Z] Tavily Search executed (1 result(s)).
+[2026-12-03T18:36:43.977Z] --- response 03-bonus-six-weeks: HTTP 200 in 16075 ms
+[2026-12-03T18:36:43.978Z] --- request 03-bonus-invalid-weeks (attempt 1): POST /career/analyze
+[2026-12-03T18:36:43.981Z] --- response 03-bonus-invalid-weeks: HTTP 400 in 3 ms

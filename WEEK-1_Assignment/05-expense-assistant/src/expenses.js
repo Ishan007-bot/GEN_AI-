@@ -118,3 +118,33 @@ export function getBudgetStatus({
 
   return status;
 }
+
+// Bonus: an in-memory store for the add_expense tool. It starts from a copy of
+// the starter data, so the frozen starter array is never modified. Added
+// expenses live only in this process and are lost when the server restarts.
+export function createExpenseStore(initialRecords = expenses) {
+  validateExpenses(initialRecords);
+  const records = initialRecords.map((expense) => ({ ...expense }));
+
+  return {
+    get records() {
+      return records;
+    },
+    add({ category, amount }) {
+      if (typeof category !== "string" || category.trim() === "") {
+        throw new TypeError("category must be a non-empty string.");
+      }
+      if (typeof amount !== "number" || !Number.isFinite(amount) || amount <= 0) {
+        throw new TypeError("amount must be a finite positive number.");
+      }
+
+      const expense = {
+        id: records.reduce((max, record) => Math.max(max, record.id ?? 0), 0) + 1,
+        category: category.trim().toLowerCase(),
+        amount,
+      };
+      records.push(expense);
+      return { ...expense };
+    },
+  };
+}

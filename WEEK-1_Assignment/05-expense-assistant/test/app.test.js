@@ -104,11 +104,12 @@ test("unknown categories are reported as unrecorded, and empty data is handled",
   assert.equal(expenses.length, 10);
 });
 
-test("four independent tools return deterministic results and validate inputs", async () => {
+test("four independent read tools plus the bonus add tool return deterministic results", async () => {
   const tools = createExpenseTools();
   assert.deepEqual(
     tools.map((expenseTool) => expenseTool.name).sort(),
     [
+      "add_expense",
       "get_budget_status",
       "get_category_expenses",
       "get_expense_breakdown",
@@ -243,4 +244,33 @@ test("extracts only text from the final AI message", () => {
     extractFinalAnswer({ messages: [{ type: "tool", content: "not final text" }] }),
     "",
   );
+});
+
+test("bonus: add_expense needs explicit authorization and never mutates starter data", async () => {
+  const tools = createExpenseTools();
+  const addTool = tools.find((expenseTool) => expenseTool.name === "add_expense");
+  const totalTool = tools.find((expenseTool) => expenseTool.name === "get_total_expenses");
+
+  const unconfirmed = JSON.parse(
+    await addTool.invoke({ category: "food", amount: 500, userConfirmed: false }),
+  );
+  assert.equal(unconfirmed.added, false);
+  assert.equal(unconfirmed.requiresConfirmation, true);
+  assert.equal(JSON.parse(await totalTool.invoke({})).total, 13500);
+
+  await assert.rejects(addTool.invoke({ category: "food", amount: 0, userConfirmed: true }));
+  await assert.rejects(addTool.invoke({ category: "food", amount: -20, userConfirmed: true }));
+
+  const added = JSON.parse(
+    await addTool.invoke({ category: " Food ", amount: 500, userConfirmed: true }),
+  );
+  assert.equal(added.added, true);
+  assert.deepEqual(added.expense, { id: 11, category: "food", amount: 500 });
+  assert.equal(added.newTotal, 14000);
+  assert.equal(JSON.parse(await totalTool.invoke({})).total, 14000);
+
+  // Starter data and a fresh tool set are unaffected.
+  assert.equal(expenses.length, 10);
+  const freshTotal = createExpenseTools().find((t) => t.name === "get_total_expenses");
+  assert.equal(JSON.parse(await freshTotal.invoke({})).total, 13500);
 });

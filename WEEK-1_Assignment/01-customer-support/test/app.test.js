@@ -83,6 +83,28 @@ test("accepts each supported tone", async () => {
   }
 });
 
+test("tone matching ignores letter case and normalizes the prompt tone", async () => {
+  const calls = [];
+  const app = createApp({
+    generateReply: async (prompt) => {
+      calls.push(prompt);
+      return "Reply";
+    },
+  });
+
+  await withServer(app, async (baseUrl) => {
+    const response = await postReply(baseUrl, {
+      customerName: "Asha",
+      complaint: "Where is my refund?",
+      tone: " Professional ",
+    });
+    assert.equal(response.status, 200);
+  });
+
+  assert.equal(calls.length, 1);
+  assert.ok(calls[0].includes("Requested tone: professional"));
+});
+
 test("rejects missing, blank, and incorrectly typed required fields before model invocation", async () => {
   let invocationCount = 0;
   const app = createApp({

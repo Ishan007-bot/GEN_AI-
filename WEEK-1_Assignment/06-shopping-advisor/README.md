@@ -58,19 +58,37 @@ Invalid or blank prompts return `400`; malformed JSON returns `400`; oversized r
 
 Store prices and stock are fictional and in INR. External search cannot confirm store inventory. An out-of-stock item must not be recommended as immediately purchasable. Online comparisons must cite URLs actually returned by Tavily and disclose uncertainty when exact product configurations do not match.
 
-## Automated and acceptance testing
+## Optional bonus: combined price tool
+
+A fifth tool, `calculate_combined_price`, takes a list of exact catalogue product names and an optional inclusive budget. JavaScript adds the store prices and reports the total, per-item stock, any names not found, and whether the bundle fits the budget (with the exact remaining amount or overage). The model never adds prices itself.
+
+Only explicit requests for outside-the-store information (for example "online prices", "market research", "other retailers") require Tavily. A plain catalogue comparison such as "Compare the Lenovo IdeaPad and ASUS Vivobook" is answered from the store tools without a web search.
+
+## Tests
 
 ```powershell
 npm test
 ```
 
-Automated tests cover catalogue calculations and mock-agent HTTP behavior without API credentials. After all six Week 1 applications are implemented, run the full test plan and verify the actual tool traces. Include:
+Automated tests cover catalogue calculations and mock-agent HTTP behavior without API credentials.
 
-1. MacBook Air price: internal lookup returns INR 90,000 without web search.
-2. Laptops priced at or below INR 60,000: Lenovo, ASUS, and Dell, with stock disclosed.
-3. Dell availability: out of stock.
-4. Available 16GB laptop under INR 60,000: ASUS Vivobook, not Dell.
-5. ASUS online comparison: internal lookup plus Tavily, with retrieved sources and configuration uncertainty.
-6. Laptop and accessory requests under a combined INR 60,000 budget.
-7. General question such as "What is an operating system?": direct answer with no tools.
-8. Exact price boundary, unknown product, missing RAM, and no-match filters.
+## Live test evidence
+
+Every request below was sent to the running server (`npm start`) with a real Gemini model and Tavily search; nothing is mocked. Full request and response bodies, status codes, headers and timings are in [evidence/responses.json](evidence/responses.json), and [evidence/screenshots/00-summary.png](evidence/screenshots/00-summary.png) gives an overview.
+
+| # | Case (screenshot) | Expected | Actual | Time | Result |
+| ---: | --- | :---: | :---: | ---: | :---: |
+| 1 | [MacBook Air price](evidence/screenshots/01-macbook-price.png) | 200 | 200 | 16.3 s | ✅ |
+| 2 | [Laptops under or equal to INR 60,000](evidence/screenshots/02-laptops-under-budget.png) | 200 | 200 | 21.4 s | ✅ |
+| 3 | [Dell Inspiron availability](evidence/screenshots/03-dell-stock.png) | 200 | 200 | 9.0 s | ✅ |
+| 4 | [Available 16GB laptop within budget](evidence/screenshots/04-available-16gb.png) | 200 | 200 | 7.6 s | ✅ |
+| 5 | [ASUS Vivobook vs online prices](evidence/screenshots/05-asus-online-comparison.png) | 200 | 200 | 32.3 s | ✅ |
+| 6 | [Laptop and accessories within budget](evidence/screenshots/06-laptop-and-accessories.png) | 200 | 200 | 24.8 s | ✅ |
+| 7 | [General question (no tools)](evidence/screenshots/07-general-question.png) | 200 | 200 | 7.9 s | ✅ |
+| 8 | [Validation: empty prompt](evidence/screenshots/08-empty-prompt.png) | 400 | 400 | 4 ms | ✅ |
+| 9 | [Bonus: bundle price vs budget](evidence/screenshots/09-bonus-combined-price.png) | 200 | 200 | 7.6 s | ✅ |
+| 10 | [Store-only comparison (no web search)](evidence/screenshots/10-store-only-comparison.png) | 200 | 200 | 14.2 s | ✅ |
+
+The server log captured during these requests is [evidence/logs/server.log](evidence/logs/server.log) (screenshot: [00-tool-logs.png](evidence/screenshots/00-tool-logs.png)). Each `--- request` line is followed by the tools the agent actually executed and their inputs.
+
+AI-generated wording differs between runs; the facts checked by each case should not.

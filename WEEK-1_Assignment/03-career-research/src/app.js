@@ -1,6 +1,7 @@
 import express from "express";
 import { buildCareerResearchMessage } from "./agent.js";
 import {
+  describeToolCalls,
   extractFinalAnswer,
   getRetrievedSourceUrls,
   getSearchToolResults,
@@ -30,6 +31,15 @@ function validateCareerRequest(body) {
     return "currentSkills must be an array of non-empty strings.";
   }
 
+  if (
+    body.weeksAvailable !== undefined &&
+    (!Number.isInteger(body.weeksAvailable) ||
+      body.weeksAvailable < 1 ||
+      body.weeksAvailable > 12)
+  ) {
+    return "weeksAvailable, when provided, must be an integer from 1 to 12.";
+  }
+
   return null;
 }
 
@@ -39,6 +49,7 @@ function normalizeProfile(body) {
     currentSkills: body.currentSkills.map((skill) => skill.trim()),
     experienceLevel: body.experienceLevel.trim(),
     location: body.location.trim(),
+    weeksAvailable: body.weeksAvailable ?? 4,
   };
 }
 
@@ -69,6 +80,10 @@ export function createApp({ agent, searchToolName }) {
       const result = await agent.invoke({
         messages: [{ role: "user", content: buildCareerResearchMessage(profile) }],
       });
+
+      for (const call of describeToolCalls(result)) {
+        console.info(`Agent called tool: ${call}`);
+      }
 
       const searchResults = getSearchToolResults(result, searchToolName);
       if (searchResults.length === 0) {

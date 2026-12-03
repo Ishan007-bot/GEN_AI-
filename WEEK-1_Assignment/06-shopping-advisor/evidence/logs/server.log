@@ -1,0 +1,38 @@
+[2026-12-03T18:37:13.056Z] $ node src/server.js   (06-shopping-advisor)
+[2026-12-03T18:37:14.072Z] Shopping advisor listening on port 3006.
+[2026-12-03T18:37:14.072Z] --- request 06-macbook-price (attempt 1): POST /shopping/chat
+[2026-12-03T18:37:25.329Z] Shopping tool executed: search_product input={"productName":"MacBook Air"}
+[2026-12-03T18:37:30.334Z] --- response 06-macbook-price: HTTP 200 in 16261 ms
+[2026-12-03T18:37:30.335Z] --- request 06-laptops-under-budget (attempt 1): POST /shopping/chat
+[2026-12-03T18:37:41.283Z] Shopping tool executed: filter_products input={"category":"laptop","maxPrice":60000}
+[2026-12-03T18:37:51.736Z] --- response 06-laptops-under-budget: HTTP 200 in 21400 ms
+[2026-12-03T18:37:51.737Z] --- request 06-dell-stock (attempt 1): POST /shopping/chat
+[2026-12-03T18:37:52.147Z] Shopping tool executed: search_product input={"productName":"Dell Inspiron"}
+[2026-12-03T18:38:00.736Z] --- response 06-dell-stock: HTTP 200 in 8998 ms
+[2026-12-03T18:38:00.737Z] --- request 06-available-16gb (attempt 1): POST /shopping/chat
+[2026-12-03T18:38:06.895Z] Shopping tool executed: filter_products input={"category":"laptop","maxPrice":60000,"minRamGB":16}
+[2026-12-03T18:38:08.309Z] --- response 06-available-16gb: HTTP 200 in 7572 ms
+[2026-12-03T18:38:08.310Z] --- request 06-asus-online-comparison (attempt 1): POST /shopping/chat
+[2026-12-03T18:38:26.986Z] Shopping tool executed: search_product input={"productName":"ASUS Vivobook"}
+[2026-12-03T18:38:40.563Z] Shopping tool executed: tavily_search args={"query":"ASUS Vivobook online price India"}
+[2026-12-03T18:38:40.564Z] Tavily Search executed (1 result(s)).
+[2026-12-03T18:38:40.565Z] --- response 06-asus-online-comparison: HTTP 200 in 32255 ms
+[2026-12-03T18:38:40.566Z] --- request 06-laptop-and-accessories (attempt 1): POST /shopping/chat
+[2026-12-03T18:38:49.780Z] Shopping tool executed: filter_products input={"category":"laptop","maxPrice":60000}
+[2026-12-03T18:38:49.780Z] Shopping tool executed: filter_products input={"category":"accessories","maxPrice":60000}
+[2026-12-03T18:38:55.377Z] Shopping tool executed: calculate_combined_price input={"productNames":["Lenovo IdeaPad","Logitech Mouse"],"budget":60000}
+[2026-12-03T18:38:55.377Z] Shopping tool executed: calculate_combined_price input={"productNames":["Lenovo IdeaPad","Mechanical Keyboard"],"budget":60000}
+[2026-12-03T18:38:55.377Z] Shopping tool executed: calculate_combined_price input={"productNames":["ASUS Vivobook","Logitech Mouse"],"budget":60000}
+[2026-12-03T18:38:55.377Z] Shopping tool executed: calculate_combined_price input={"productNames":["ASUS Vivobook","Mechanical Keyboard"],"budget":60000}
+[2026-12-03T18:39:05.378Z] --- response 06-laptop-and-accessories: HTTP 200 in 24811 ms
+[2026-12-03T18:39:05.379Z] --- request 06-general-question (attempt 1): POST /shopping/chat
+[2026-12-03T18:39:13.232Z] --- response 06-general-question: HTTP 200 in 7852 ms
+[2026-12-03T18:39:13.234Z] --- request 06-empty-prompt (attempt 1): POST /shopping/chat
+[2026-12-03T18:39:13.238Z] --- response 06-empty-prompt: HTTP 400 in 4 ms
+[2026-12-03T18:39:13.240Z] --- request 06-bonus-combined-price (attempt 1): POST /shopping/chat
+[2026-12-03T18:39:19.912Z] Shopping tool executed: calculate_combined_price input={"productNames":["ASUS Vivobook","Logitech Mouse","Mechanical Keyboard"],"budget":60000}
+[2026-12-03T18:39:20.819Z] --- response 06-bonus-combined-price: HTTP 200 in 7579 ms
+[2026-12-03T18:39:20.821Z] --- request 06-store-only-comparison (attempt 1): POST /shopping/chat
+[2026-12-03T18:39:27.350Z] Shopping tool executed: search_product input={"productName":"Lenovo IdeaPad"}
+[2026-12-03T18:39:27.350Z] Shopping tool executed: search_product input={"productName":"ASUS Vivobook"}
+[2026-12-03T18:39:35.044Z] --- response 06-store-only-comparison: HTTP 200 in 14223 ms

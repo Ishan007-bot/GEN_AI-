@@ -20,6 +20,13 @@ function validateEvaluationRequest(body) {
     }
   }
 
+  if (
+    body.referenceAnswer !== undefined &&
+    (typeof body.referenceAnswer !== "string" || body.referenceAnswer.trim() === "")
+  ) {
+    return "referenceAnswer, when provided, must be a non-empty string.";
+  }
+
   return null;
 }
 
@@ -41,11 +48,12 @@ export function createApp({ llm }) {
       return res.status(400).json({ error: validationError });
     }
 
-    const prompt = buildEvaluationPrompt(
-      Object.fromEntries(
+    const prompt = buildEvaluationPrompt({
+      ...Object.fromEntries(
         REQUIRED_FIELDS.map((field) => [field, req.body[field].trim()]),
       ),
-    );
+      referenceAnswer: req.body.referenceAnswer?.trim(),
+    });
 
     try {
       const message = await llm.invoke(prompt);
