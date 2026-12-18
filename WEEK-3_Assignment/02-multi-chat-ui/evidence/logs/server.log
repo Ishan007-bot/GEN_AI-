@@ -1,0 +1,12 @@
+LangChain Gemini model initialized
+Tutor API listening on port 8012
+[ai] tutor model call: conv=861a102f-2c79-4581-93ac-7fa8a3012125 history=0 msgs, 24303 ms, 2 chars
+[ai] tutor model call: conv=861a102f-2c79-4581-93ac-7fa8a3012125 history=2 msgs, 1321 ms, 10 chars
+[ai] tutor model call: conv=7b5314a2-9a08-4906-8189-8e2faa13d518 history=0 msgs, 862 ms, 167 chars
+[ai] tutor model call: conv=861a102f-2c79-4581-93ac-7fa8a3012125 history=4 msgs, 1077 ms, 10 chars
+[ai] tutor model call: conv=861a102f-2c79-4581-93ac-7fa8a3012125 history=6 msgs, 1205 ms, 100 chars
+
+===== restart with an invalid GEMINI_API_KEY to force a provider failure (502) =====
+LangChain Gemini model initialized
+Tutor API listening on port 8012
+[ai] tutor model call failed after 2191 ms (RequestError)

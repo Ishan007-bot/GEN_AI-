@@ -1,0 +1,65 @@
+[
+  {
+    "n": 1,
+    "method": "POST",
+    "url": "/api/tutor/chat",
+    "conversationId": "861a102f-2c79-4581-93ac-7fa8a3012125",
+    "prompt": "My favourite topic is recursion. Reply with just OK.",
+    "status": 200,
+    "earlierMessagesSentToModel": 0
+  },
+  {
+    "n": 2,
+    "method": "POST",
+    "url": "/api/tutor/chat",
+    "conversationId": "861a102f-2c79-4581-93ac-7fa8a3012125",
+    "prompt": "What is my favourite topic?",
+    "status": 200,
+    "earlierMessagesSentToModel": 2
+  },
+  {
+    "n": 3,
+    "method": "POST",
+    "url": "/api/tutor/chat",
+    "conversationId": "7b5314a2-9a08-4906-8189-8e2faa13d518",
+    "prompt": "What did I say earlier about my favourite topic?",
+    "status": 200,
+    "earlierMessagesSentToModel": 0
+  },
+  {
+    "n": 4,
+    "method": "POST",
+    "url": "/api/tutor/chat",
+    "conversationId": "861a102f-2c79-4581-93ac-7fa8a3012125",
+    "prompt": "Which topic did I mention first?",
+    "status": 200,
+    "earlierMessagesSentToModel": 4
+  },
+  {
+    "n": 5,
+    "method": "POST",
+    "url": "/api/tutor/chat",
+    "conversationId": "861a102f-2c79-4581-93ac-7fa8a3012125",
+    "prompt": "Explain what a base case is in one short sentence.",
+    "status": 200,
+    "earlierMessagesSentToModel": 6
+  },
+  {
+    "n": 6,
+    "method": "DELETE",
+    "url": "/api/tutor/conversations/7b5314a2-9a08-4906-8189-8e2faa13d518",
+    "conversationId": "7b5314a2-9a08-4906-8189-8e2faa13d518",
+    "prompt": null,
+    "status": 204,
+    "earlierMessagesSentToModel": null
+  },
+  {
+    "n": 7,
+    "method": "POST",
+    "url": "/api/tutor/chat",
+    "conversationId": "7b4cf527-d2d0-4c35-b6b3-bd000204cdc5",
+    "prompt": "hello",
+    "status": 502,
+    "earlierMessagesSentToModel": null
+  }
+]

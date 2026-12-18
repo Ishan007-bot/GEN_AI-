@@ -1,0 +1,31 @@
+[
+  {
+    "check": "new chat gets a new id and a blank transcript",
+    "idA": "861a102f-2c79-4581-93ac-7fa8a3012125",
+    "idB": "7b5314a2-9a08-4906-8189-8e2faa13d518",
+    "differ": true,
+    "transcriptMessages": 0
+  },
+  {
+    "check": "switching back restores A",
+    "idNow": "861a102f-2c79-4581-93ac-7fa8a3012125",
+    "isA": true,
+    "transcriptMessages": 4
+  },
+  {
+    "check": "while a request is pending",
+    "newChatDisabled": true,
+    "chatItemsDisabled": true,
+    "sendDisabled": true
+  },
+  {
+    "check": "empty input",
+    "error": "Type a question first."
+  },
+  {
+    "check": "refresh",
+    "chatsInList": 1,
+    "newId": "a17d3822-ef77-4da4-a0d1-061f72ddd0dd",
+    "isOldId": false
+  }
+]
