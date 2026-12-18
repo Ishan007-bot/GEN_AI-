@@ -1,0 +1,5 @@
+conversations: 0   messages: 0
+
+-- conversations (_id, title, updatedAt)
+
+-- messages (conversationId, role, content[0..60])

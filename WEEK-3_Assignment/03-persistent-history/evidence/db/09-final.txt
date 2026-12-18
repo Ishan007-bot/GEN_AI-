@@ -1,0 +1,21 @@
+conversations: 2   messages: 14
+
+-- conversations (_id, title, updatedAt)
+demo-a | My preferred language is JavaScript. Please just s | 2026-12-18T18:49:45.425Z
+demo-b | My preferred language is Python. Please just say O | 2026-12-18T18:49:02.918Z
+
+-- messages (conversationId, role, content[0..60])
+demo-a | user | My preferred language is JavaScript. Please just say OK.
+demo-a | assistant | OK.
+demo-a | user | Explain closures to a beginner in one short sentence.
+demo-a | assistant | A closure is a function that remembers and can use variables
+demo-a | user | Which language do I prefer? Answer in one short sentence.
+demo-a | assistant | You prefer JavaScript.
+demo-a | user | Which language do I prefer?
+demo-a | assistant | You prefer JavaScript.
+demo-a | user | Say OK.
+demo-a | assistant | OK.
+demo-b | user | My preferred language is Python. Please just say OK.
+demo-b | assistant | OK
+demo-b | user | Which language do I prefer?
+demo-b | assistant | You prefer Python.

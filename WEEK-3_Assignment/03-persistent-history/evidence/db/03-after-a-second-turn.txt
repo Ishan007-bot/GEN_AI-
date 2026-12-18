@@ -1,0 +1,10 @@
+conversations: 1   messages: 4
+
+-- conversations (_id, title, updatedAt)
+demo-a | My preferred language is JavaScript. Please just s | 2026-12-18T18:48:58.525Z
+
+-- messages (conversationId, role, content[0..60])
+demo-a | user | My preferred language is JavaScript. Please just say OK.
+demo-a | assistant | OK.
+demo-a | user | Explain closures to a beginner in one short sentence.
+demo-a | assistant | A closure is a function that remembers and can use variables

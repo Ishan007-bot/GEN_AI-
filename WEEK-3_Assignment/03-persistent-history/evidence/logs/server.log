@@ -1,0 +1,29 @@
+
+===== server run 1 =====
+LangChain Gemini model initialized
+MongoDB connected
+Tutor API listening on port 8013
+[ai] tutor model call: conv=demo-a history=0 msgs, 8935 ms, 3 chars
+[ai] tutor model call: conv=demo-a history=2 msgs, 4031 ms, 146 chars
+[ai] tutor model call: conv=demo-b history=0 msgs, 2311 ms, 2 chars
+[ai] tutor model call: conv=demo-b history=2 msgs, 664 ms, 18 chars
+
+===== server run 2 (backend restarted; history must come from MongoDB) =====
+LangChain Gemini model initialized
+MongoDB connected
+Tutor API listening on port 8013
+[ai] tutor model call: conv=demo-a history=4 msgs, 5561 ms, 22 chars
+[ai] tutor model call: conv=demo-a history=6 msgs, 831 ms, 22 chars
+
+===== server run 3 (invalid GEMINI_API_KEY to force a provider failure) =====
+LangChain Gemini model initialized
+MongoDB connected
+Tutor API listening on port 8013
+[ai] tutor model call failed after 272 ms (RequestError)
+
+===== server run 4 (database outage demo: MongoDB container stopped) =====
+LangChain Gemini model initialized
+MongoDB connected
+Tutor API listening on port 8013
+[error] MongoServerSelectionError
+[ai] tutor model call: conv=demo-a history=8 msgs, 10661 ms, 3 chars

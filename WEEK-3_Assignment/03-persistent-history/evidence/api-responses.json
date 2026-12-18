@@ -1,0 +1,306 @@
+[
+  {
+    "n": 1,
+    "title": "A: first turn, fresh id",
+    "note": "Creates 1 conversation and 2 messages",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "demo-a",
+        "prompt": "My preferred language is JavaScript. Please just say OK."
+      }
+    },
+    "status": 200,
+    "response": {
+      "conversationId": "demo-a",
+      "response": "OK."
+    },
+    "earlierMessagesSentToModel": 0,
+    "storedForThisId": {
+      "conversations": 1,
+      "messages": 2
+    },
+    "ms": 9564
+  },
+  {
+    "n": 2,
+    "title": "A: second turn, same id",
+    "note": "Same conversation, 4 messages",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "demo-a",
+        "prompt": "Explain closures to a beginner in one short sentence."
+      }
+    },
+    "status": 200,
+    "response": {
+      "conversationId": "demo-a",
+      "response": "A closure is a function that remembers and can use variables from outside its own little world, even after that outside code has finished running."
+    },
+    "earlierMessagesSentToModel": 2,
+    "storedForThisId": {
+      "conversations": 1,
+      "messages": 4
+    },
+    "ms": 4479
+  },
+  {
+    "n": 3,
+    "title": "B: different id",
+    "note": "Fresh conversation, nothing from A",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "demo-b",
+        "prompt": "My preferred language is Python. Please just say OK."
+      }
+    },
+    "status": 200,
+    "response": {
+      "conversationId": "demo-b",
+      "response": "OK"
+    },
+    "earlierMessagesSentToModel": 0,
+    "storedForThisId": {
+      "conversations": 1,
+      "messages": 2
+    },
+    "ms": 2762
+  },
+  {
+    "n": 4,
+    "title": "B: recall",
+    "note": "Must answer Python, not JavaScript",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "demo-b",
+        "prompt": "Which language do I prefer?"
+      }
+    },
+    "status": 200,
+    "response": {
+      "conversationId": "demo-b",
+      "response": "You prefer Python."
+    },
+    "earlierMessagesSentToModel": 2,
+    "storedForThisId": {
+      "conversations": 1,
+      "messages": 4
+    },
+    "ms": 1186
+  },
+  {
+    "n": 5,
+    "title": "List conversations",
+    "note": "Most recently updated first; no model call",
+    "request": {
+      "method": "GET",
+      "url": "/api/conversations"
+    },
+    "status": 200,
+    "response": [
+      {
+        "id": "demo-b",
+        "title": "My preferred language is Python. Please just say OK.",
+        "updatedAt": "2026-12-18T18:49:02.918Z"
+      },
+      {
+        "id": "demo-a",
+        "title": "My preferred language is JavaScript. Please just say OK.",
+        "updatedAt": "2026-12-18T18:48:58.525Z"
+      }
+    ],
+    "earlierMessagesSentToModel": null,
+    "storedForThisId": null,
+    "ms": 12
+  },
+  {
+    "n": 6,
+    "title": "Read messages of A",
+    "note": "Chronological order",
+    "request": {
+      "method": "GET",
+      "url": "/api/conversations/demo-a/messages"
+    },
+    "status": 200,
+    "response": {
+      "conversationId": "demo-a",
+      "messages": [
+        {
+          "role": "user",
+          "content": "My preferred language is JavaScript. Please just say OK."
+        },
+        {
+          "role": "assistant",
+          "content": "OK."
+        },
+        {
+          "role": "user",
+          "content": "Explain closures to a beginner in one short sentence."
+        },
+        {
+          "role": "assistant",
+          "content": "A closure is a function that remembers and can use variables from outside its own little world, even after that outside code has finished running."
+        }
+      ]
+    },
+    "earlierMessagesSentToModel": null,
+    "storedForThisId": {
+      "conversations": 1,
+      "messages": 4
+    },
+    "ms": 490
+  },
+  {
+    "n": 7,
+    "title": "Read unknown conversation",
+    "note": "404",
+    "request": {
+      "method": "GET",
+      "url": "/api/conversations/does-not-exist/messages"
+    },
+    "status": 404,
+    "response": {
+      "error": "Conversation not found"
+    },
+    "earlierMessagesSentToModel": null,
+    "storedForThisId": null,
+    "ms": 7
+  },
+  {
+    "n": 8,
+    "title": "Read invalid id",
+    "note": "400",
+    "request": {
+      "method": "GET",
+      "url": "/api/conversations/bad%20id/messages"
+    },
+    "status": 400,
+    "response": {
+      "error": "Invalid conversation id"
+    },
+    "earlierMessagesSentToModel": null,
+    "storedForThisId": null,
+    "ms": 4
+  },
+  {
+    "n": 9,
+    "title": "Invalid chat input",
+    "note": "400, nothing written",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "demo-a",
+        "prompt": "  "
+      }
+    },
+    "status": 400,
+    "response": {
+      "error": "prompt is required"
+    },
+    "earlierMessagesSentToModel": null,
+    "storedForThisId": {
+      "conversations": 1,
+      "messages": 4
+    },
+    "ms": 479
+  },
+  {
+    "n": 10,
+    "title": "A after backend restart: recall",
+    "note": "Stored history informs the answer",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "demo-a",
+        "prompt": "Which language do I prefer? Answer in one short sentence."
+      }
+    },
+    "status": 200,
+    "response": {
+      "conversationId": "demo-a",
+      "response": "You prefer JavaScript."
+    },
+    "earlierMessagesSentToModel": 4,
+    "storedForThisId": {
+      "conversations": 1,
+      "messages": 6
+    },
+    "ms": 6065
+  },
+  {
+    "n": 11,
+    "title": "Provider failure (invalid key)",
+    "note": "502; no new turn is written",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "demo-fail",
+        "prompt": "hello"
+      }
+    },
+    "status": 502,
+    "response": {
+      "error": "The tutor could not answer. Please try again."
+    },
+    "earlierMessagesSentToModel": null,
+    "storedForThisId": {
+      "conversations": 0,
+      "messages": 0
+    },
+    "ms": 696
+  },
+  {
+    "n": 12,
+    "title": "Database unavailable",
+    "note": "Controlled 500; no false success",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "demo-db",
+        "prompt": "hello"
+      }
+    },
+    "status": 500,
+    "response": {
+      "error": "Server error"
+    },
+    "earlierMessagesSentToModel": null,
+    "storedForThisId": null,
+    "ms": 5025
+  },
+  {
+    "n": 13,
+    "title": "After MongoDB is back",
+    "note": "The server recovers by itself",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "demo-a",
+        "prompt": "Say OK."
+      }
+    },
+    "status": 200,
+    "response": {
+      "conversationId": "demo-a",
+      "response": "OK."
+    },
+    "earlierMessagesSentToModel": 8,
+    "storedForThisId": {
+      "conversations": 1,
+      "messages": 10
+    },
+    "ms": 11238
+  }
+]
