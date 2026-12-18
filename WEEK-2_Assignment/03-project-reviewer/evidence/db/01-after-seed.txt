@@ -1,0 +1,11 @@
+# After npm run seed: 1 rubric, 3 submissions, no reviews
+# 2026-12-18T17:58:59.973Z
+$ mongosh project_reviewer
+counts: rubrics=1 submissions=3 reviews=0
+
+-- submissions
+  Library Book API         status=pending  code=972 chars
+  Weather Dashboard API    status=pending  code=none
+  Task Tracker API         status=pending  code=287 chars
+
+-- reviews (draftFeedback and finalFeedback are separate fields)

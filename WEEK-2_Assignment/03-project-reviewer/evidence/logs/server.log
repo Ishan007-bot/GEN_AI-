@@ -1,0 +1,13 @@
+LangChain Gemini model initialized
+MongoDB connected: project_reviewer
+API listening on 8003
+[ai] reviewer model call: 4 criteria, 7752 ms, 1836 chars
+[ai] reviewer model call: 4 criteria, 21185 ms, 1622 chars
+[ai] reviewer model call: 4 criteria, 18896 ms, 1724 chars
+[ai] reviewer model call: 4 criteria, 2616 ms, 2107 chars
+
+===== restart with an invalid GEMINI_API_KEY to demonstrate the provider-failure path (502) =====
+LangChain Gemini model initialized
+MongoDB connected: project_reviewer
+API listening on 8003
+[ai] reviewer model call failed after 608 ms (RequestError)

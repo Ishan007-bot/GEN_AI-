@@ -1,0 +1,12 @@
+# After creating a rubric and a submission through the UI
+# 2026-12-18T17:59:02.535Z
+$ mongosh project_reviewer
+counts: rubrics=2 submissions=4 reviews=0
+
+-- submissions
+  Library Book API         status=pending  code=972 chars
+  Weather Dashboard API    status=pending  code=none
+  Task Tracker API         status=pending  code=287 chars
+  Contact Book API         status=pending  code=184 chars
+
+-- reviews (draftFeedback and finalFeedback are separate fields)

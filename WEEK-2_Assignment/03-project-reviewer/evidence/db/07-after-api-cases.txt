@@ -1,0 +1,24 @@
+# After every negative API case: nothing changed (the approved review keeps its first final text)
+# 2026-12-18T18:00:11.155Z
+$ mongosh project_reviewer
+counts: rubrics=2 submissions=4 reviews=4
+
+-- submissions
+  Library Book API         status=reviewed  code=972 chars
+  Weather Dashboard API    status=pending  code=none
+  Task Tracker API         status=pending  code=287 chars
+  Contact Book API         status=pending  code=184 chars
+
+-- reviews (draftFeedback and finalFeedback are separate fields)
+  [Library Book API] status=approved  approvedAt=2026-12-18T17:59:11.781Z
+      draftFeedback (1836 chars): Criterion: Functionality
+      finalFeedback (1923 chars): Instructor note: nice use of the validateBook middleware. Please add t
+  [Weather Dashboard API] status=draft
+      draftFeedback (1622 chars): Criterion: Functionality
+      finalFeedback (0 chars): (empty)
+  [Task Tracker API] status=draft
+      draftFeedback (1724 chars): Criterion: Functionality
+      finalFeedback (0 chars): (empty)
+  [Library Book API] status=draft
+      draftFeedback (2107 chars): Criterion: 1. Functionality
+      finalFeedback (0 chars): (empty)

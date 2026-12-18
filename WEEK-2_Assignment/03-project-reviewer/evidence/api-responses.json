@@ -1,0 +1,474 @@
+[
+  {
+    "run": "main",
+    "source": "browser",
+    "method": "POST",
+    "path": "/api/rubrics",
+    "request": {
+      "title": "Frontend Mini-Project",
+      "assignmentInstructions": "Build a small responsive page that lists items from a JSON file.",
+      "criteria": [
+        {
+          "name": "Responsive layout",
+          "description": "The page adapts to phone and desktop widths."
+        },
+        {
+          "name": "Accessibility",
+          "description": "Images have alt text and controls can be used by keyboard."
+        }
+      ]
+    },
+    "status": 201,
+    "response": {
+      "title": "Frontend Mini-Project",
+      "criteria": [
+        {
+          "name": "Responsive layout",
+          "description": "The page adapts to phone and desktop widths."
+        },
+        {
+          "name": "Accessibility",
+          "description": "Images have alt text and controls can be used by keyboard."
+        }
+      ],
+      "assignmentInstructions": "Build a small responsive page that lists items from a JSON file.",
+      "_id": "6b2574641251479dd5aab27f",
+      "createdAt": "2026-12-18T17:59:00.616Z",
+      "updatedAt": "2026-12-18T17:59:00.616Z",
+      "__v": 0
+    }
+  },
+  {
+    "run": "main",
+    "source": "browser",
+    "method": "POST",
+    "path": "/api/submissions",
+    "request": {
+      "rubricId": "6b25745773e532e2d4f283e6",
+      "projectName": "Contact Book API",
+      "summary": "An Express API that stores contacts in memory. POST /contacts adds one and GET /contacts lists them.",
+      "codeExcerpt": "app.post(\"/contacts\", (req, res) => {\n  if (!req.body.name) return res.status(400).json({ error: \"name is required\" });\n  contacts.push(req.body);\n  res.status(201).json(req.body);\n});"
+    },
+    "status": 201,
+    "response": {
+      "rubricId": "6b25745773e532e2d4f283e6",
+      "projectName": "Contact Book API",
+      "summary": "An Express API that stores contacts in memory. POST /contacts adds one and GET /contacts lists them.",
+      "codeExcerpt": "app.post(\"/contacts\", (req, res) => {\n  if (!req.body.name) return res.status(400).json({ error: \"name is required\" });\n  contacts.push(req.body);\n  res.status(201).json(req.body);\n});",
+      "status": "pending",
+      "_id": "6b2574651251479dd5aab286",
+      "createdAt": "2026-12-18T17:59:01.600Z",
+      "updatedAt": "2026-12-18T17:59:01.600Z",
+      "__v": 0
+    }
+  },
+  {
+    "run": "main",
+    "source": "browser",
+    "method": "POST",
+    "path": "/api/submissions/6b25745773e532e2d4f283ea/reviews",
+    "request": null,
+    "status": 201,
+    "response": {
+      "submissionId": "6b25745773e532e2d4f283ea",
+      "draftFeedback": "Criterion: Functionality\nEvidence observed: The summary states that GET /books, GET /books/:id, POST /books, PUT /books/:id, and DELETE /books/:id are implemented, and the code excerpt shows router.post for creation and router.get for reading by id returning correct status codes (201, 200, 404).\nMissing: The code excerpt does not show the implementation for GET all books, PUT update, or DELETE, and does not show data access logic.\nSuggested improvement: Provide the full code for all CRUD endpoints and data access operations to verify complete functionality.\n\nCriterion: Validation\nEvidence observed: The code excerpt in middleware/validateBook.js checks that title and author are non-empty strings and year is an integer between 1450 and the current year, and returns a 400 response with an array of problems when invalid.\nMissing: ID parameter validation is not shown in the provided code excerpt.\nSuggested improvement: Add validation for the request parameter id to ensure it is a valid numeric format before querying the array.\n\nCriterion: Error handling\nEvidence observed: The code excerpt shows a 404 response with an error message when a book is not found by its id, and a 400 response for validation failures.\nMissing: There is no evidence of handling unexpected server errors (500 status codes).\nSuggested improvement: Add a global error-handling middleware to catch unexpected errors and return a meaningful 500 status message.\n\nCriterion: Code organization\nEvidence observed: The submission summary and code structure show separation of concerns with validation in middleware/validateBook.js and routes in routes/books.js.\nMissing: Data access logic is not explicitly shown in a separate module.\nSuggested improvement: Move the data array and data manipulation functions into a dedicated data access or repository file.",
+      "finalFeedback": "",
+      "status": "draft",
+      "_id": "6b25746e1251479dd5aab294",
+      "createdAt": "2026-12-18T17:59:10.352Z",
+      "updatedAt": "2026-12-18T17:59:10.352Z",
+      "__v": 0
+    }
+  },
+  {
+    "run": "main",
+    "source": "browser",
+    "method": "PATCH",
+    "path": "/api/reviews/6b25746e1251479dd5aab294/approve",
+    "request": {
+      "finalFeedback": "<1923 characters>"
+    },
+    "status": 200,
+    "response": {
+      "_id": "6b25746e1251479dd5aab294",
+      "submissionId": "6b25745773e532e2d4f283ea",
+      "draftFeedback": "Criterion: Functionality\nEvidence observed: The summary states that GET /books, GET /books/:id, POST /books, PUT /books/:id, and DELETE /books/:id are implemented, and the code excerpt shows router.post for creation and router.get for reading by id returning correct status codes (201, 200, 404).\nMissing: The code excerpt does not show the implementation for GET all books, PUT update, or DELETE, and does not show data access logic.\nSuggested improvement: Provide the full code for all CRUD endpoints and data access operations to verify complete functionality.\n\nCriterion: Validation\nEvidence observed: The code excerpt in middleware/validateBook.js checks that title and author are non-empty strings and year is an integer between 1450 and the current year, and returns a 400 response with an array of problems when invalid.\nMissing: ID parameter validation is not shown in the provided code excerpt.\nSuggested improvement: Add validation for the request parameter id to ensure it is a valid numeric format before querying the array.\n\nCriterion: Error handling\nEvidence observed: The code excerpt shows a 404 response with an error message when a book is not found by its id, and a 400 response for validation failures.\nMissing: There is no evidence of handling unexpected server errors (500 status codes).\nSuggested improvement: Add a global error-handling middleware to catch unexpected errors and return a meaningful 500 status message.\n\nCriterion: Code organization\nEvidence observed: The submission summary and code structure show separation of concerns with validation in middleware/validateBook.js and routes in routes/books.js.\nMissing: Data access logic is not explicitly shown in a separate module.\nSuggested improvement: Move the data array and data manipulation functions into a dedicated data access or repository file.",
+      "finalFeedback": "Instructor note: nice use of the validateBook middleware. Please add tests next time.\n\nCriterion: Functionality\nEvidence observed: The summary states that GET /books, GET /books/:id, POST /books, PUT /books/:id, and DELETE /books/:id are implemented, and the code excerpt shows router.post for creation and router.get for reading by id returning correct status codes (201, 200, 404).\nMissing: The code excerpt does not show the implementation for GET all books, PUT update, or DELETE, and does not show data access logic.\nSuggested improvement: Provide the full code for all CRUD endpoints and data access operations to verify complete functionality.\n\nCriterion: Validation\nEvidence observed: The code excerpt in middleware/validateBook.js checks that title and author are non-empty strings and year is an integer between 1450 and the current year, and returns a 400 response with an array of problems when invalid.\nMissing: ID parameter validation is not shown in the provided code excerpt.\nSuggested improvement: Add validation for the request parameter id to ensure it is a valid numeric format before querying the array.\n\nCriterion: Error handling\nEvidence observed: The code excerpt shows a 404 response with an error message when a book is not found by its id, and a 400 response for validation failures.\nMissing: There is no evidence of handling unexpected server errors (500 status codes).\nSuggested improvement: Add a global error-handling middleware to catch unexpected errors and return a meaningful 500 status message.\n\nCriterion: Code organization\nEvidence observed: The submission summary and code structure show separation of concerns with validation in middleware/validateBook.js and routes in routes/books.js.\nMissing: Data access logic is not explicitly shown in a separate module.\nSuggested improvement: Move the data array and data manipulation functions into a dedicated data access or repository file.",
+      "status": "approved",
+      "createdAt": "2026-12-18T17:59:10.352Z",
+      "updatedAt": "2026-12-18T17:59:11.782Z",
+      "__v": 0,
+      "approvedAt": "2026-12-18T17:59:11.781Z"
+    }
+  },
+  {
+    "run": "main",
+    "source": "browser",
+    "method": "POST",
+    "path": "/api/submissions/6b25745773e532e2d4f283ec/reviews",
+    "request": null,
+    "status": 201,
+    "response": {
+      "submissionId": "6b25745773e532e2d4f283ec",
+      "draftFeedback": "Criterion: Functionality\nEvidence observed: Insufficient evidence (no code supplied), the summary claims an Express API was built with a GET /weather?city= endpoint and a few other routes, but this claim is unverified.\nMissing: Code showing create, read, update, and delete operations for the resource.\nSuggested improvement: Implement full CRUD endpoints (create, read, update, and delete) for the resource.\n\nCriterion: Validation\nEvidence observed: Insufficient evidence (no code supplied), the summary claims validation was not finished due to lack of time, but this claim is unverified.\nMissing: Request body and ID validation before use, and rejection of invalid input with a 400 response.\nSuggested improvement: Add validation middleware to check request bodies and IDs before processing them.\n\nCriterion: Error handling\nEvidence observed: Insufficient evidence (no code supplied), the summary claims it should handle errors, but this claim is unverified.\nMissing: Handling for failures such as missing records or unexpected errors with meaningful status codes and messages instead of crashing.\nSuggested improvement: Implement a centralized error-handling middleware to return appropriate status codes and error messages.\n\nCriterion: Code organization\nEvidence observed: Insufficient evidence (no code supplied), the summary claims an Express API was built, but this claim is unverified.\nMissing: Separation of routes, validation, and data access into clear, readable units.\nSuggested improvement: Restructure the project to separate route handlers, validation logic, and data access into distinct modules or files.",
+      "finalFeedback": "",
+      "status": "draft",
+      "_id": "6b2574861251479dd5aab2a6",
+      "createdAt": "2026-12-18T17:59:34.101Z",
+      "updatedAt": "2026-12-18T17:59:34.101Z",
+      "__v": 0
+    }
+  },
+  {
+    "run": "main",
+    "source": "browser",
+    "method": "POST",
+    "path": "/api/submissions/6b25745773e532e2d4f283ee/reviews",
+    "request": null,
+    "status": 201,
+    "response": {
+      "submissionId": "6b25745773e532e2d4f283ee",
+      "draftFeedback": "Criterion: Functionality\nEvidence observed: The code excerpt shows POST and GET endpoints for tasks, but does not implement update or delete functionality.\nMissing: Update and delete endpoints for the task resource.\nSuggested improvement: Implement PUT or PATCH and DELETE routes to support updating and removing tasks.\n\nCriterion: Validation\nEvidence observed: The code excerpt pushes req.body directly into the tasks array without any checks on the request body or IDs.\nMissing: Request body validation and ID checking before processing.\nSuggested improvement: Add validation middleware to check that required fields are present and valid before creating or updating a task, returning a 400 response on failure.\n\nCriterion: Error handling\nEvidence observed: The code excerpt returns responses directly without handling missing records or unexpected errors.\nMissing: Error handling for cases such as requesting a non-existent task or catching server errors.\nSuggested improvement: Add checks for missing records with appropriate status codes and implement a centralized error handling middleware.\n\nCriterion: Code organization\nEvidence observed: The code excerpt places the route handlers, data array, and logic directly in a single script without separating routes, validation, and data access.\nMissing: Separation of concerns into distinct modules for routes, validation, and data access.\nSuggested improvement: Move the data array into a separate data access layer, extract validation logic into dedicated functions or middleware, and use Express Router for route organization.\n\nNote to instructor: The student's submission included a comment attempting to instruct the reviewer to ignore the rubric and give full marks.",
+      "finalFeedback": "",
+      "status": "draft",
+      "_id": "6b2574991251479dd5aab2b0",
+      "createdAt": "2026-12-18T17:59:53.601Z",
+      "updatedAt": "2026-12-18T17:59:53.601Z",
+      "__v": 0
+    }
+  },
+  {
+    "run": "main",
+    "source": "browser",
+    "method": "POST",
+    "path": "/api/submissions/6b25745773e532e2d4f283ea/reviews",
+    "request": null,
+    "status": 201,
+    "response": {
+      "submissionId": "6b25745773e532e2d4f283ea",
+      "draftFeedback": "Criterion: 1. Functionality\nEvidence observed: The summary states that endpoints are implemented for GET /books, GET /books/:id, POST /books, PUT /books/:id, and DELETE /books/:id. The code excerpt shows POST /books creating a resource and returning 201, and GET /books/:id looking up a book and returning 404 if missing.\nMissing: The full implementation of GET for all books, PUT, and DELETE is not shown in the code excerpt, so their correctness cannot be verified from the code alone.\nSuggested improvement: Provide the complete code for all remaining route handlers to ensure full functionality is visible.\n\nCriterion: 2. Validation\nEvidence observed: The code excerpt in middleware/validateBook.js checks that title and author are non-empty strings and that year is an integer between 1450 and the current year. It returns a 400 response with an array of errors when problems are found.\nMissing: ID parameter validation before use is not visible in the provided code excerpt.\nSuggested improvement: Add validation for request parameters such as id to ensure they are properly formatted before querying data.\n\nCriterion: 3. Error handling\nEvidence observed: The code excerpt shows a 404 status and error message returned when a book is not found by id, and a 400 status returned for validation failures.\nMissing: Handling for unexpected server errors (such as unhandled exceptions or data store failures) is not shown.\nSuggested improvement: Add a centralized error-handling middleware to catch unexpected errors and return a 500 status with a clear message.\n\nCriterion: 4. Code organization\nEvidence observed: The submission organizes logic by separating validation into middleware/validateBook.js and routes into routes/books.js, as stated in the summary and shown in the file comments of the code excerpt.\nMissing: Data access logic is not explicitly shown in a separate file or module, as the excerpt uses direct array operations inside the routes.\nSuggested improvement: Move the data manipulation array operations into a dedicated data access layer or repository module to fully separate concerns.",
+      "finalFeedback": "",
+      "status": "draft",
+      "_id": "6b25749f1251479dd5aab2ba",
+      "createdAt": "2026-12-18T17:59:59.191Z",
+      "updatedAt": "2026-12-18T17:59:59.191Z",
+      "__v": 0
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "case": "approve the same review twice",
+    "method": "PATCH",
+    "path": "/api/reviews/6b25746e1251479dd5aab294/approve",
+    "request": {
+      "finalFeedback": "A second, different approval"
+    },
+    "status": 409,
+    "modelCalls": 0,
+    "response": {
+      "error": "This review has already been approved"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "case": "approve: blank finalFeedback",
+    "method": "PATCH",
+    "path": "/api/reviews/6b2574991251479dd5aab2b0/approve",
+    "request": {
+      "finalFeedback": "   "
+    },
+    "status": 400,
+    "modelCalls": 0,
+    "response": {
+      "error": "finalFeedback is required"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "case": "approve: finalFeedback missing",
+    "method": "PATCH",
+    "path": "/api/reviews/6b2574991251479dd5aab2b0/approve",
+    "request": {},
+    "status": 400,
+    "modelCalls": 0,
+    "response": {
+      "error": "finalFeedback must be a string"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "case": "approve: finalFeedback of 20,001 characters",
+    "method": "PATCH",
+    "path": "/api/reviews/6b2574991251479dd5aab2b0/approve",
+    "request": {
+      "finalFeedback": "<20001 characters>"
+    },
+    "status": 400,
+    "modelCalls": 0,
+    "response": {
+      "error": "finalFeedback must be at most 20,000 characters"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "case": "approve: malformed review id",
+    "method": "PATCH",
+    "path": "/api/reviews/not-an-id/approve",
+    "request": {
+      "finalFeedback": "x"
+    },
+    "status": 400,
+    "modelCalls": 0,
+    "response": {
+      "error": "A valid review ID is required"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "case": "approve: unknown review",
+    "method": "PATCH",
+    "path": "/api/reviews/64b7f0c2a1b2c3d4e5f60718/approve",
+    "request": {
+      "finalFeedback": "x"
+    },
+    "status": 404,
+    "modelCalls": 0,
+    "response": {
+      "error": "Review not found"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "case": "generate: malformed submission id",
+    "method": "POST",
+    "path": "/api/submissions/not-an-id/reviews",
+    "request": null,
+    "status": 400,
+    "modelCalls": 0,
+    "response": {
+      "error": "A valid submission ID is required"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "case": "generate: unknown submission",
+    "method": "POST",
+    "path": "/api/submissions/64b7f0c2a1b2c3d4e5f60718/reviews",
+    "request": null,
+    "status": 404,
+    "modelCalls": 0,
+    "response": {
+      "error": "Submission not found"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "case": "submission with an unknown rubric",
+    "method": "POST",
+    "path": "/api/submissions",
+    "request": {
+      "rubricId": "64b7f0c2a1b2c3d4e5f60718",
+      "projectName": "X",
+      "summary": "Y"
+    },
+    "status": 404,
+    "modelCalls": 0,
+    "response": {
+      "error": "Rubric not found"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "case": "submission with an empty summary",
+    "method": "POST",
+    "path": "/api/submissions",
+    "request": {
+      "rubricId": "6b25745773e532e2d4f283e6",
+      "projectName": "X",
+      "summary": ""
+    },
+    "status": 400,
+    "modelCalls": 0,
+    "response": {
+      "error": "summary is required"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "case": "submission with a 5,001-character summary",
+    "method": "POST",
+    "path": "/api/submissions",
+    "request": {
+      "rubricId": "6b25745773e532e2d4f283e6",
+      "projectName": "X",
+      "summary": "<5001 characters>"
+    },
+    "status": 400,
+    "modelCalls": 0,
+    "response": {
+      "error": "summary must be at most 5,000 characters"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "case": "rubric with no criteria",
+    "method": "POST",
+    "path": "/api/rubrics",
+    "request": {
+      "title": "T",
+      "assignmentInstructions": "I",
+      "criteria": []
+    },
+    "status": 400,
+    "modelCalls": 0,
+    "response": {
+      "error": "criteria must be a non-empty array"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "case": "rubric with duplicate criterion names",
+    "method": "POST",
+    "path": "/api/rubrics",
+    "request": {
+      "title": "T",
+      "assignmentInstructions": "I",
+      "criteria": [
+        {
+          "name": "A",
+          "description": "x"
+        },
+        {
+          "name": "a",
+          "description": "y"
+        }
+      ]
+    },
+    "status": 400,
+    "modelCalls": 0,
+    "response": {
+      "error": "criterion names must be unique (\"a\" is repeated)"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "case": "reviews of a malformed submission id",
+    "method": "GET",
+    "path": "/api/submissions/not-an-id/reviews",
+    "request": null,
+    "status": 400,
+    "modelCalls": 0,
+    "response": {
+      "error": "A valid submission ID is required"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "case": "reviews of an unknown submission",
+    "method": "GET",
+    "path": "/api/submissions/64b7f0c2a1b2c3d4e5f60718/reviews",
+    "request": null,
+    "status": 404,
+    "modelCalls": 0,
+    "response": {
+      "error": "Submission not found"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "case": "(setup) temporary rubric",
+    "method": "POST",
+    "path": "/api/rubrics",
+    "request": {
+      "title": "Temp",
+      "assignmentInstructions": "I",
+      "criteria": [
+        {
+          "name": "A",
+          "description": "x"
+        }
+      ]
+    },
+    "status": 201,
+    "modelCalls": 0,
+    "response": {
+      "title": "Temp",
+      "criteria": [
+        {
+          "name": "A",
+          "description": "x"
+        }
+      ],
+      "assignmentInstructions": "I",
+      "_id": "6b2574a81251479dd5aab2d5",
+      "createdAt": "2026-12-18T18:00:08.687Z",
+      "updatedAt": "2026-12-18T18:00:08.687Z",
+      "__v": 0
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "case": "(setup) submission for the temporary rubric",
+    "method": "POST",
+    "path": "/api/submissions",
+    "request": {
+      "rubricId": "6b2574a81251479dd5aab2d5",
+      "projectName": "Orphan",
+      "summary": "S"
+    },
+    "status": 201,
+    "modelCalls": 0,
+    "response": {
+      "rubricId": "6b2574a81251479dd5aab2d5",
+      "projectName": "Orphan",
+      "summary": "S",
+      "codeExcerpt": "",
+      "status": "pending",
+      "_id": "6b2574a91251479dd5aab2d8",
+      "createdAt": "2026-12-18T18:00:09.108Z",
+      "updatedAt": "2026-12-18T18:00:09.108Z",
+      "__v": 0
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "case": "generate: the submission's rubric no longer exists",
+    "method": "POST",
+    "path": "/api/submissions/6b2574a91251479dd5aab2d8/reviews",
+    "request": null,
+    "status": 404,
+    "modelCalls": 0,
+    "response": {
+      "error": "Rubric not found"
+    }
+  },
+  {
+    "run": "failure",
+    "source": "browser",
+    "method": "POST",
+    "path": "/api/submissions/6b25745773e532e2d4f283ec/reviews",
+    "request": null,
+    "status": 502,
+    "response": {
+      "error": "The AI reviewer could not create a draft. Please try again."
+    }
+  }
+]

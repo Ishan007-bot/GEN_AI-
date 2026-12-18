@@ -1,0 +1,15 @@
+# After Generate draft: one draft review, NOT approved, submission still pending
+# 2026-12-18T17:59:11.264Z
+$ mongosh project_reviewer
+counts: rubrics=2 submissions=4 reviews=1
+
+-- submissions
+  Library Book API         status=pending  code=972 chars
+  Weather Dashboard API    status=pending  code=none
+  Task Tracker API         status=pending  code=287 chars
+  Contact Book API         status=pending  code=184 chars
+
+-- reviews (draftFeedback and finalFeedback are separate fields)
+  [Library Book API] status=draft
+      draftFeedback (1836 chars): Criterion: Functionality
+      finalFeedback (0 chars): (empty)
