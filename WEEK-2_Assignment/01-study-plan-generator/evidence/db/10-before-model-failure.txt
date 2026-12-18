@@ -1,0 +1,24 @@
+# Before a preview whose model call fails
+# 2026-12-18T17:22:20.933Z
+$ mongosh study-pilot-ai  (studyplans owned by demo@studypilot.test)
+studyplans for demo@studypilot.test: 2
+{
+  _id: ObjectId('6b256b6c850a466a0b7c83f9'),
+  goalId: ObjectId('6b256b33886a15c16a6f7f2a'),
+  title: 'AI Study Plan: React',
+  source: 'ai',
+  previewId: '8cf68f2c-4dda-4844-b32f-a40aff2b9708',
+  createdAt: ISODate('2026-12-18T17:20:44.898Z'),
+  planStart: 'My note: finish the Redux exercises on Day 4 before revision.\n\nDay 1: ',
+  planLength: 2652
+}
+{
+  _id: ObjectId('6b256b9e850a466a0b7c843e'),
+  goalId: ObjectId('6b256b33886a15c16a6f7f2a'),
+  title: 'AI Study Plan: React',
+  source: 'ai',
+  previewId: 'a272060f-9c96-49ac-becd-659c4dfd61c5',
+  createdAt: ISODate('2026-12-18T17:21:34.444Z'),
+  planStart: 'Day 1: Introduction to React Hooks\nLearning Objectives: Understand the',
+  planLength: 2440
+}

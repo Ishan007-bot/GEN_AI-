@@ -1,0 +1,14 @@
+# After confirming a stale preview: 409, still one plan
+# 2026-12-18T17:21:21.884Z
+$ mongosh study-pilot-ai  (studyplans owned by demo@studypilot.test)
+studyplans for demo@studypilot.test: 1
+{
+  _id: ObjectId('6b256b6c850a466a0b7c83f9'),
+  goalId: ObjectId('6b256b33886a15c16a6f7f2a'),
+  title: 'AI Study Plan: React',
+  source: 'ai',
+  previewId: '8cf68f2c-4dda-4844-b32f-a40aff2b9708',
+  createdAt: ISODate('2026-12-18T17:20:44.898Z'),
+  planStart: 'My note: finish the Redux exercises on Day 4 before revision.\n\nDay 1: ',
+  planLength: 2652
+}

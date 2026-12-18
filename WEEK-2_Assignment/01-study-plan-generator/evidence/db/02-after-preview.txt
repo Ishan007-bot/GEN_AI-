@@ -1,0 +1,4 @@
+# After Preview plan: still no plan saved (preview never writes)
+# 2026-12-18T17:20:21.783Z
+$ mongosh study-pilot-ai  (studyplans owned by demo@studypilot.test)
+studyplans for demo@studypilot.test: 0

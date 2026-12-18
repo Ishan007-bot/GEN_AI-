@@ -1,0 +1,4 @@
+# Before any preview: the demo account has no study plans
+# 2026-12-18T17:19:59.104Z
+$ mongosh study-pilot-ai  (studyplans owned by demo@studypilot.test)
+studyplans for demo@studypilot.test: 0

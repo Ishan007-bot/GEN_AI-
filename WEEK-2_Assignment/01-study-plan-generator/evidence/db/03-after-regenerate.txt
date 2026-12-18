@@ -1,0 +1,4 @@
+# After Regenerate: still no plan saved
+# 2026-12-18T17:20:43.863Z
+$ mongosh study-pilot-ai  (studyplans owned by demo@studypilot.test)
+studyplans for demo@studypilot.test: 0

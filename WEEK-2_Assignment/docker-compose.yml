@@ -1,0 +1,21 @@
+# Local MongoDB for all Week 2 apps.
+#   docker compose up -d      start (data persists in the named volume)
+#   docker compose down       stop (add -v to also delete the data)
+# Bound to localhost only, so the database is not reachable from the network.
+services:
+  mongo:
+    image: mongo:7
+    container_name: week2-mongo
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - week2-mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  week2-mongo-data:

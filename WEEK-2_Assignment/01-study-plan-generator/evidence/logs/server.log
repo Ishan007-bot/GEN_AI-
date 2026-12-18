@@ -1,0 +1,15 @@
+LangChain Gemini model initialized
+MongoDB connected: study-pilot-ai
+API listening on 8001
+[ai] planner model call: 5 day(s), 20958 ms, 1762 chars
+[ai] planner model call: 5 day(s), 18234 ms, 2589 chars
+[ai] planner model call: 1 day(s), 17879 ms, 1239 chars
+[ai] planner model call: 5 day(s), 12264 ms, 1744 chars
+[ai] planner model call: 5 day(s), 9644 ms, 2440 chars
+
+[evidence] restarting the API with an invalid GEMINI_API_KEY to show the 502 path
+
+LangChain Gemini model initialized
+MongoDB connected: study-pilot-ai
+API listening on 8001
+[ai] planner model call failed after 518 ms (RequestError)

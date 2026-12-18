@@ -1,0 +1,450 @@
+[
+  {
+    "run": "main",
+    "source": "browser",
+    "method": "POST",
+    "path": "/api/plans/preview",
+    "request": {
+      "goalId": "6b256b33886a15c16a6f7f2a"
+    },
+    "status": 200,
+    "response": {
+      "goalId": "6b256b33886a15c16a6f7f2a",
+      "days": 5,
+      "availableHours": 7.5,
+      "goalVersion": "2026-12-18T17:19:47.973Z",
+      "previewId": "8cbd5535-f541-4ce8-a14f-bda3f20d441a",
+      "generatedPlan": "Day 1: Introduction to React Hooks\nLearning Objectives: Understand the concept of React Hooks and master useState and useEffect.\nTime Allocation: 1.5 hours\n- 45…"
+    }
+  },
+  {
+    "run": "main",
+    "source": "browser",
+    "method": "POST",
+    "path": "/api/plans/preview",
+    "request": {
+      "goalId": "6b256b33886a15c16a6f7f2a"
+    },
+    "status": 200,
+    "response": {
+      "goalId": "6b256b33886a15c16a6f7f2a",
+      "days": 5,
+      "availableHours": 7.5,
+      "goalVersion": "2026-12-18T17:19:47.973Z",
+      "previewId": "8cf68f2c-4dda-4844-b32f-a40aff2b9708",
+      "generatedPlan": "Day 1: Introduction to React Hooks\nLearning Objectives: Understand the concept of React Hooks and master `useState` and `useEffect`.\nTime Allocation (1.5 hours)…"
+    }
+  },
+  {
+    "run": "main",
+    "source": "browser",
+    "method": "POST",
+    "path": "/api/plans/confirm",
+    "request": {
+      "goalId": "6b256b33886a15c16a6f7f2a",
+      "goalVersion": "2026-12-18T17:19:47.973Z",
+      "previewId": "8cf68f2c-4dda-4844-b32f-a40aff2b9708",
+      "generatedPlan": "My note: finish the Redux exercises on Day 4 before revision.\n\nDay 1: Introduction to React Hooks\nLearning Objectives: U…"
+    },
+    "status": 201,
+    "response": {
+      "owner": "6b256ab773f9b5651080f98f",
+      "goalId": "6b256b33886a15c16a6f7f2a",
+      "title": "AI Study Plan: React",
+      "generatedPlan": "My note: finish the Redux exercises on Day 4 before revision.\n\nDay 1: Introduction to React Hooks\nLearning Objectives: Understand the concept of React Hooks and…",
+      "source": "ai",
+      "previewId": "8cf68f2c-4dda-4844-b32f-a40aff2b9708",
+      "tasks": [],
+      "_id": "6b256b6c850a466a0b7c83f9",
+      "createdAt": "2026-12-18T17:20:44.898Z",
+      "updatedAt": "2026-12-18T17:20:44.898Z",
+      "__v": 0
+    }
+  },
+  {
+    "run": "main",
+    "source": "browser",
+    "method": "POST",
+    "path": "/api/plans/preview",
+    "request": {
+      "goalId": "6b256b33886a15c16a6f7f2b"
+    },
+    "status": 200,
+    "response": {
+      "goalId": "6b256b33886a15c16a6f7f2b",
+      "days": 1,
+      "availableHours": 2,
+      "goalVersion": "2026-12-18T17:19:47.974Z",
+      "previewId": "3757ac82-d7fb-4a31-a469-fa0e5978e9ca",
+      "generatedPlan": "Day 1:\nLearning Objectives: Master JavaScript Closures, Promises, and the Event Loop for interview readiness.\nTotal Time Allocated: 2 Hours\n\n- [00:00 - 00:40] T…"
+    }
+  },
+  {
+    "run": "main",
+    "source": "browser",
+    "method": "POST",
+    "path": "/api/plans/preview",
+    "request": {
+      "goalId": "6b256b33886a15c16a6f7f2c"
+    },
+    "status": 400,
+    "response": {
+      "error": "AI plans currently support up to 30 days"
+    }
+  },
+  {
+    "run": "main",
+    "source": "browser",
+    "method": "POST",
+    "path": "/api/plans/preview",
+    "request": {
+      "goalId": "6b256b33886a15c16a6f7f2a"
+    },
+    "status": 200,
+    "response": {
+      "goalId": "6b256b33886a15c16a6f7f2a",
+      "days": 5,
+      "availableHours": 7.5,
+      "goalVersion": "2026-12-18T17:19:47.973Z",
+      "previewId": "6c19d49f-3012-4498-94d9-0a87d2f961a8",
+      "generatedPlan": "Day 1:\nLearning Objective: Understand React Hooks basics (useState and useEffect) and their role in functional components.\nTime Allocation: 1.5 hours\n- 45 minut…"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "method": "PATCH",
+    "path": "/api/goals/6b256b33886a15c16a6f7f2a",
+    "request": {
+      "hoursPerDay": 2
+    },
+    "status": 200,
+    "response": {
+      "_id": "6b256b33886a15c16a6f7f2a",
+      "owner": "6b256ab773f9b5651080f98f",
+      "subject": "React",
+      "topics": [
+        "Hooks",
+        "Routing",
+        "Redux"
+      ],
+      "deadline": "2026-12-22T00:00:00.000Z",
+      "hoursPerDay": 2,
+      "proficiency": "Beginner",
+      "status": "active",
+      "createdAt": "2026-12-18T17:19:47.973Z",
+      "updatedAt": "2026-12-18T17:21:20.510Z",
+      "__v": 0
+    }
+  },
+  {
+    "run": "main",
+    "source": "browser",
+    "method": "POST",
+    "path": "/api/plans/confirm",
+    "request": {
+      "goalId": "6b256b33886a15c16a6f7f2a",
+      "goalVersion": "2026-12-18T17:19:47.973Z",
+      "previewId": "6c19d49f-3012-4498-94d9-0a87d2f961a8",
+      "generatedPlan": "Day 1:\nLearning Objective: Understand React Hooks basics (useState and useEffect) and their role in functional component…"
+    },
+    "status": 409,
+    "response": {
+      "error": "This goal was edited after the preview. Generate a new preview before saving."
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "method": "PATCH",
+    "path": "/api/goals/6b256b33886a15c16a6f7f2a",
+    "request": {
+      "hoursPerDay": 1.5
+    },
+    "status": 200,
+    "response": {
+      "_id": "6b256b33886a15c16a6f7f2a",
+      "owner": "6b256ab773f9b5651080f98f",
+      "subject": "React",
+      "topics": [
+        "Hooks",
+        "Routing",
+        "Redux"
+      ],
+      "deadline": "2026-12-22T00:00:00.000Z",
+      "hoursPerDay": 1.5,
+      "proficiency": "Beginner",
+      "status": "active",
+      "createdAt": "2026-12-18T17:19:47.973Z",
+      "updatedAt": "2026-12-18T17:21:21.907Z",
+      "__v": 0
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "method": "GET",
+    "path": "/api/goals",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "_id": "6b256b33886a15c16a6f7f2b",
+        "owner": "6b256ab773f9b5651080f98f",
+        "subject": "JavaScript interview revision",
+        "topics": [
+          "Closures",
+          "Promises",
+          "Event loop"
+        ],
+        "deadline": "2026-12-18T00:00:00.000Z",
+        "hoursPerDay": 2,
+        "proficiency": "Intermediate",
+        "status": "active",
+        "createdAt": "2026-12-18T17:19:47.974Z",
+        "updatedAt": "2026-12-18T17:19:47.974Z",
+        "__v": 0
+      },
+      {
+        "_id": "6b256b33886a15c16a6f7f2c",
+        "owner": "6b256ab773f9b5651080f98f",
+        "subject": "Node.js APIs",
+        "topics": [
+          "Express",
+          "MongoDB",
+          "Testing"
+        ],
+        "deadline": "2027-01-27T00:00:00.000Z",
+        "hoursPerDay": 1,
+        "proficiency": "Beginner",
+        "status": "active",
+        "createdAt": "2026-12-18T17:19:47.974Z",
+        "updatedAt": "2026-12-18T17:19:47.974Z",
+        "__v": 0
+      },
+      {
+        "_id": "6b256b33886a15c16a6f7f2a",
+        "owner": "6b256ab773f9b5651080f98f",
+        "subject": "React",
+        "topics": [
+          "Hooks",
+          "Routing",
+          "Redux"
+        ],
+        "deadline": "2026-12-22T00:00:00.000Z",
+        "hoursPerDay": 1.5,
+        "proficiency": "Beginner",
+        "status": "active",
+        "createdAt": "2026-12-18T17:19:47.973Z",
+        "updatedAt": "2026-12-18T17:21:21.907Z",
+        "__v": 0
+      }
+    ]
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "method": "POST",
+    "path": "/api/plans/preview",
+    "request": {
+      "goalId": "not-an-id"
+    },
+    "status": 400,
+    "response": {
+      "error": "A valid goal ID is required"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "method": "POST",
+    "path": "/api/plans/preview",
+    "request": {
+      "goalId": "64b7f0c2a1b2c3d4e5f60718"
+    },
+    "status": 404,
+    "response": {
+      "error": "Study goal not found"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "method": "POST",
+    "path": "/api/goals",
+    "request": {
+      "subject": "Past deadline demo",
+      "topics": [
+        "Any"
+      ],
+      "deadline": "2026-01-01",
+      "hoursPerDay": 1,
+      "proficiency": "Beginner"
+    },
+    "status": 201,
+    "response": {
+      "owner": "6b256ab773f9b5651080f98f",
+      "subject": "Past deadline demo",
+      "topics": [
+        "Any"
+      ],
+      "deadline": "2026-01-01T00:00:00.000Z",
+      "hoursPerDay": 1,
+      "proficiency": "Beginner",
+      "status": "active",
+      "_id": "6b256b92850a466a0b7c8428",
+      "createdAt": "2026-12-18T17:21:22.035Z",
+      "updatedAt": "2026-12-18T17:21:22.035Z",
+      "__v": 0
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "method": "POST",
+    "path": "/api/plans/preview",
+    "request": {
+      "goalId": "6b256b92850a466a0b7c8428"
+    },
+    "status": 400,
+    "response": {
+      "error": "Study goal deadline has already passed"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "method": "DELETE",
+    "path": "/api/goals/6b256b92850a466a0b7c8428",
+    "request": null,
+    "status": 204,
+    "response": null
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "method": "POST",
+    "path": "/api/plans/confirm",
+    "request": {
+      "goalId": "6b256b33886a15c16a6f7f2a",
+      "goalVersion": "2026-12-18T17:21:21.907Z",
+      "generatedPlan": "   "
+    },
+    "status": 400,
+    "response": {
+      "error": "The approved plan text cannot be blank"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "method": "POST",
+    "path": "/api/plans/confirm",
+    "request": {
+      "goalId": "6b256b33886a15c16a6f7f2a",
+      "generatedPlan": "Day 1: Hooks"
+    },
+    "status": 400,
+    "response": {
+      "error": "goalVersion from the preview is required"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "method": "POST",
+    "path": "/api/plans/confirm",
+    "request": {
+      "goalId": "6b256b33886a15c16a6f7f2a",
+      "goalVersion": "2026-12-18T17:21:21.907Z",
+      "generatedPlan": "<50001 characters>"
+    },
+    "status": 400,
+    "response": {
+      "error": "The plan text exceeds 50,000 characters"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "method": "POST",
+    "path": "/api/plans/preview",
+    "request": {
+      "goalId": "6b256b33886a15c16a6f7f2a"
+    },
+    "status": 200,
+    "response": {
+      "goalId": "6b256b33886a15c16a6f7f2a",
+      "days": 5,
+      "availableHours": 7.5,
+      "goalVersion": "2026-12-18T17:21:21.907Z",
+      "previewId": "a272060f-9c96-49ac-becd-659c4dfd61c5",
+      "generatedPlan": "Day 1: Introduction to React Hooks\nLearning Objectives: Understand the concept of React Hooks, useState, and useEffect.\nTime Allocation:\n- 45 minutes: Core Conc…"
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "method": "POST",
+    "path": "/api/plans/confirm",
+    "request": {
+      "goalId": "6b256b33886a15c16a6f7f2a",
+      "goalVersion": "2026-12-18T17:21:21.907Z",
+      "previewId": "a272060f-9c96-49ac-becd-659c4dfd61c5",
+      "generatedPlan": "<2440 characters>"
+    },
+    "status": 201,
+    "response": {
+      "owner": "6b256ab773f9b5651080f98f",
+      "goalId": "6b256b33886a15c16a6f7f2a",
+      "title": "AI Study Plan: React",
+      "generatedPlan": "Day 1: Introduction to React Hooks\nLearning Objectives: Understand the concept of React Hooks, useState, and useEffect.\nTime Allocation:\n- 45 minutes: Core Conc…",
+      "source": "ai",
+      "previewId": "a272060f-9c96-49ac-becd-659c4dfd61c5",
+      "tasks": [],
+      "_id": "6b256b9e850a466a0b7c843e",
+      "createdAt": "2026-12-18T17:21:34.444Z",
+      "updatedAt": "2026-12-18T17:21:34.444Z",
+      "__v": 0
+    }
+  },
+  {
+    "run": "main",
+    "source": "api",
+    "method": "POST",
+    "path": "/api/plans/confirm",
+    "request": {
+      "goalId": "6b256b33886a15c16a6f7f2a",
+      "goalVersion": "2026-12-18T17:21:21.907Z",
+      "previewId": "a272060f-9c96-49ac-becd-659c4dfd61c5",
+      "generatedPlan": "<2440 characters>"
+    },
+    "status": 200,
+    "response": {
+      "_id": "6b256b9e850a466a0b7c843e",
+      "owner": "6b256ab773f9b5651080f98f",
+      "goalId": "6b256b33886a15c16a6f7f2a",
+      "title": "AI Study Plan: React",
+      "generatedPlan": "Day 1: Introduction to React Hooks\nLearning Objectives: Understand the concept of React Hooks, useState, and useEffect.\nTime Allocation:\n- 45 minutes: Core Conc…",
+      "source": "ai",
+      "previewId": "a272060f-9c96-49ac-becd-659c4dfd61c5",
+      "tasks": [],
+      "createdAt": "2026-12-18T17:21:34.444Z",
+      "updatedAt": "2026-12-18T17:21:34.444Z",
+      "__v": 0
+    }
+  },
+  {
+    "run": "failure",
+    "source": "browser",
+    "method": "POST",
+    "path": "/api/plans/preview",
+    "request": {
+      "goalId": "6b256b33886a15c16a6f7f2a"
+    },
+    "status": 502,
+    "response": {
+      "error": "The AI planner could not create a plan. Please try again."
+    }
+  }
+]
