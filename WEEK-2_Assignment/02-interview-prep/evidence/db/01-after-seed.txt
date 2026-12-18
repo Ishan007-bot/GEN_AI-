@@ -1,0 +1,13 @@
+# After npm run seed: 3 profiles, nothing else
+# 2026-12-18T17:42:17.097Z
+$ mongosh interview_prep
+counts: profiles=3 practicesets=0 answerreviews=0
+
+-- interviewprofiles
+  Frontend Developer | Intermediate | JavaScript, React, browser APIs
+  Frontend Developer | Beginner | JavaScript, React, browser APIs
+  Frontend Developer | Advanced | JavaScript, React, browser APIs
+
+-- practicesets
+
+-- answerreviews

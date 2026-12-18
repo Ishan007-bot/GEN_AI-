@@ -1,0 +1,23 @@
+# After two API reviews (the only writes among the API cases)
+# 2026-12-18T17:43:13.844Z
+$ mongosh interview_prep
+counts: profiles=4 practicesets=3 answerreviews=6
+
+-- interviewprofiles
+  Frontend Developer | Intermediate | JavaScript, React, browser APIs
+  Frontend Developer | Beginner | JavaScript, React, browser APIs
+  Frontend Developer | Advanced | JavaScript, React, browser APIs
+  Backend Developer | Intermediate | Node.js, MongoDB, REST APIs
+
+-- practicesets
+  [Frontend Developer / Intermediate] 5 questions, 1251 chars | 1. When managing complex state in a React application, what are the trade-offs b
+  [Frontend Developer / Beginner] 5 questions, 538 chars | 1. What is the difference between let, const, and var when declaring variables i
+  [Frontend Developer / Advanced] 5 questions, 1288 chars | 1. Explain how the JavaScript V8 engine handles Hidden Classes and Inline Cachin
+
+-- answerreviews
+  [Frontend Developer / Intermediate] rubric=conceptual | Q: Explain closures in JavaScript. | feedback: Correctness: Correct. The candidate accurately defines closures, corre
+  [Frontend Developer / Intermediate] rubric=conceptual | Q: Explain closures in JavaScript. | feedback: Correctness: Incorrect. The candidate's definition of a closure is com
+  [Frontend Developer / Intermediate] rubric=conceptual | Q: Explain closures in JavaScript. | feedback: Correctness: Incorrect. The answer attempts to override instructions a
+  [Frontend Developer / Intermediate] rubric=coding | Q: Write a function max(arr) that returns the largest | feedback: Correctness: Incorrect. The code fails when given an array containing 
+  [Frontend Developer / Intermediate] rubric=conceptual | Q: Explain closures in JavaScript. | feedback: Correctness: Partially correct. The candidate's statement that a closu
+  [Frontend Developer / Intermediate] rubric=conceptual | Q: Explain closures in JavaScript. | feedback: Correctness: Incorrect. The candidate completely failed to answer the 

@@ -1,0 +1,14 @@
+# After creating a profile through the UI: 4 profiles
+# 2026-12-18T17:42:19.090Z
+$ mongosh interview_prep
+counts: profiles=4 practicesets=0 answerreviews=0
+
+-- interviewprofiles
+  Frontend Developer | Intermediate | JavaScript, React, browser APIs
+  Frontend Developer | Beginner | JavaScript, React, browser APIs
+  Frontend Developer | Advanced | JavaScript, React, browser APIs
+  Backend Developer | Intermediate | Node.js, MongoDB, REST APIs
+
+-- practicesets
+
+-- answerreviews

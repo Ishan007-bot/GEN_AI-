@@ -1,0 +1,20 @@
+LangChain Gemini model initialized
+MongoDB connected: interview_prep
+API listening on 8002
+[ai] interviewer model call: 5 question(s), Intermediate, 5852 ms, 1251 chars
+[ai] interviewer model call: 5 question(s), Beginner, 4693 ms, 538 chars
+[ai] interviewer model call: 5 question(s), Advanced, 1319 ms, 1288 chars
+[ai] evaluator model call: conceptual rubric, 8207 ms, 609 chars
+[ai] evaluator model call: conceptual rubric, 3843 ms, 1050 chars
+[ai] evaluator model call: conceptual rubric, 5699 ms, 657 chars
+[ai] evaluator model call: coding rubric, 3324 ms, 637 chars
+[ai] evaluator model call: conceptual rubric, 2324 ms, 785 chars
+[ai] evaluator model call: conceptual rubric, 11245 ms, 568 chars
+
+[evidence] restarting the API with an invalid GEMINI_API_KEY to show the 502 path
+
+LangChain Gemini model initialized
+MongoDB connected: interview_prep
+API listening on 8002
+[ai] interviewer model call failed after 346 ms (RequestError)
+[ai] evaluator model call failed after 164 ms (RequestError)
