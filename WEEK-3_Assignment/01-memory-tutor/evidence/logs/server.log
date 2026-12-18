@@ -1,0 +1,22 @@
+
+===== server run 1 =====
+LangChain Gemini model initialized
+Tutor API listening on port 8011
+[ai] tutor model call: conv=chat-a history=0 msgs, 1294 ms, 2 chars
+[ai] tutor model call: conv=chat-a history=2 msgs, 2947 ms, 22 chars
+[ai] tutor model call: conv=chat-b history=0 msgs, 6950 ms, 3 chars
+[ai] tutor model call: conv=chat-b history=2 msgs, 1921 ms, 18 chars
+[ai] tutor model call: conv=chat-a history=4 msgs, 7801 ms, 431 chars
+[ai] tutor model call: conv=chat-a history=6 msgs, 3448 ms, 283 chars
+[ai] tutor model call: conv=chat-a history=0 msgs, 3565 ms, 148 chars
+[ai] tutor model call: conv=chat-b history=4 msgs, 502 ms, 18 chars
+
+===== server run 2 (after restart: all Map histories are gone) =====
+LangChain Gemini model initialized
+Tutor API listening on port 8011
+[ai] tutor model call: conv=chat-b history=0 msgs, 4385 ms, 147 chars
+
+===== server run 3 (invalid GEMINI_API_KEY to force a provider failure) =====
+LangChain Gemini model initialized
+Tutor API listening on port 8111
+[ai] tutor model call failed after 787 ms (RequestError)

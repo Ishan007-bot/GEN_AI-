@@ -1,0 +1,8 @@
+{
+  "name": "memory-tutor-server",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "nodemon index.js", "start": "node index.js", "trace": "node stages/trace.js", "test": "node --test" },
+  "dependencies": { "@langchain/google": "^0.2.18", "cors": "^2.8.5", "dotenv": "^16.4.7", "express": "^5.1.0" },
+  "devDependencies": { "nodemon": "^3.1.9" }
+}

@@ -1,0 +1,33 @@
+== STAGE 1: stateless (system + current prompt only) ==
+
+Call 1: 'Explain closures with a small example.'  (2 messages sent to the model)
+  1. system    You are a patient coding tutor for beginners. - Explain with
+  2. user      Explain closures with a small example.
+
+Call 2: 'Explain it again.'  -> the first example is gone  (2 messages sent to the model)
+  1. system    You are a patient coding tutor for beginners. - Explain with
+  2. user      Explain it again.
+
+== STAGE 2: one global array (remembers, but is shared by every caller) ==
+
+Chat A: first message  (2 messages sent to the model)
+  1. system    You are a patient coding tutor for beginners. - Explain with
+  2. user      [chat A] My preferred language is JavaScript.
+
+Chat B: first message, yet it already carries chat A's messages  (4 messages sent to the model)
+  1. system    You are a patient coding tutor for beginners. - Explain with
+  2. user      [chat A] My preferred language is JavaScript.
+  3. assistant (stand-in reply)
+  4. user      [chat B] My preferred language is Python. Which language do 
+
+== STAGE 3: Map keyed by conversation ID ==
+
+Chat B, first message: nothing from A  (2 messages sent to the model)
+  1. system    You are a patient coding tutor for beginners. - Explain with
+  2. user      My preferred language is Python. Which do I prefer?
+
+Chat A, follow-up: only A's own history  (4 messages sent to the model)
+  1. system    You are a patient coding tutor for beginners. - Explain with
+  2. user      My preferred language is JavaScript.
+  3. assistant (stand-in reply)
+  4. user      Which language do I prefer?

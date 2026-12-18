@@ -1,0 +1,256 @@
+[
+  {
+    "n": 1,
+    "title": "Chat A: state a fact",
+    "note": "New conversation, no history",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "chat-a",
+        "prompt": "My preferred language is JavaScript. Please just say OK."
+      }
+    },
+    "status": 200,
+    "response": {
+      "conversationId": "chat-a",
+      "response": "OK"
+    },
+    "historyMessagesSentToModel": 0
+  },
+  {
+    "n": 2,
+    "title": "Chat A: recall (memory)",
+    "note": "History of A is sent to the model",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "chat-a",
+        "prompt": "Which language do I prefer?"
+      }
+    },
+    "status": 200,
+    "response": {
+      "conversationId": "chat-a",
+      "response": "You prefer JavaScript."
+    },
+    "historyMessagesSentToModel": 2
+  },
+  {
+    "n": 3,
+    "title": "Chat B: state a different fact",
+    "note": "A different ID starts empty",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "chat-b",
+        "prompt": "My preferred language is Python. Please just say OK."
+      }
+    },
+    "status": 200,
+    "response": {
+      "conversationId": "chat-b",
+      "response": "OK."
+    },
+    "historyMessagesSentToModel": 0
+  },
+  {
+    "n": 4,
+    "title": "Chat B: recall, not A's",
+    "note": "B must answer Python, never JavaScript",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "chat-b",
+        "prompt": "Which language do I prefer?"
+      }
+    },
+    "status": 200,
+    "response": {
+      "conversationId": "chat-b",
+      "response": "You prefer Python."
+    },
+    "historyMessagesSentToModel": 2
+  },
+  {
+    "n": 5,
+    "title": "Chat A: closure example",
+    "note": "Setup for the follow-up",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "chat-a",
+        "prompt": "Explain closures to a beginner with one very short JavaScript example."
+      }
+    },
+    "status": 200,
+    "response": {
+      "conversationId": "chat-a",
+      "response": "A closure is a function that remembers the variables outside of it, even after the outer function has finished running.\n\nHere is a short example:\n\n```javascript\nfunction makeGreeter(name) {\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst sayHello = makeGreeter(\"Alice\");\nsayHello(); // Prints: Hello, Alice\n```\n\nEven though `makeGreeter` finished running, the inner function still remembers `name` (\"Alice\")."
+    },
+    "historyMessagesSentToModel": 4
+  },
+  {
+    "n": 6,
+    "title": "Chat A: simplify the previous example",
+    "note": "Uses the previous assistant message",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "chat-a",
+        "prompt": "Simplify the previous example even more."
+      }
+    },
+    "status": 200,
+    "response": {
+      "conversationId": "chat-a",
+      "response": "Here is an even simpler example:\n\n```javascript\nfunction outer() {\n  let message = \"Hi!\";\n  \n  return function inner() {\n    console.log(message);\n  };\n}\n\nconst run = outer();\nrun(); // Prints: Hi!\n```\n\nThe inner function remembers `message` from `outer`, even after `outer` is done."
+    },
+    "historyMessagesSentToModel": 6
+  },
+  {
+    "n": 7,
+    "title": "Clear chat A",
+    "note": "Only A is cleared (204)",
+    "request": {
+      "method": "DELETE",
+      "url": "/api/tutor/conversations/chat-a"
+    },
+    "status": 204,
+    "response": null,
+    "historyMessagesSentToModel": null
+  },
+  {
+    "n": 8,
+    "title": "Chat A after clear: recall",
+    "note": "A history is empty again",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "chat-a",
+        "prompt": "Which language do I prefer?"
+      }
+    },
+    "status": 200,
+    "response": {
+      "conversationId": "chat-a",
+      "response": "There is nothing earlier in this chat, so I don't know which language you prefer yet! Which programming language are you learning or thinking about?"
+    },
+    "historyMessagesSentToModel": 0
+  },
+  {
+    "n": 9,
+    "title": "Chat B after clearing A: recall",
+    "note": "B unaffected",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "chat-b",
+        "prompt": "Which language do I prefer?"
+      }
+    },
+    "status": 200,
+    "response": {
+      "conversationId": "chat-b",
+      "response": "You prefer Python."
+    },
+    "historyMessagesSentToModel": 4
+  },
+  {
+    "n": 10,
+    "title": "Chat B after backend restart: recall",
+    "note": "RAM history disappeared",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "chat-b",
+        "prompt": "Which language do I prefer?"
+      }
+    },
+    "status": 200,
+    "response": {
+      "conversationId": "chat-b",
+      "response": "There is nothing earlier in this chat, so I don't know which language you prefer yet! Which programming language are you learning or hoping to use?"
+    },
+    "historyMessagesSentToModel": 0
+  },
+  {
+    "n": 11,
+    "title": "Missing conversationId",
+    "note": "400, no model call",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "prompt": "hello"
+      }
+    },
+    "status": 400,
+    "response": {
+      "error": "conversationId must be 1-100 letters, digits, hyphens or underscores"
+    },
+    "historyMessagesSentToModel": null
+  },
+  {
+    "n": 12,
+    "title": "Empty prompt",
+    "note": "400, no model call",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "chat-a",
+        "prompt": "   "
+      }
+    },
+    "status": 400,
+    "response": {
+      "error": "prompt is required"
+    },
+    "historyMessagesSentToModel": null
+  },
+  {
+    "n": 13,
+    "title": "Invalid conversationId",
+    "note": "400, no model call",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "bad id!",
+        "prompt": "hello"
+      }
+    },
+    "status": 400,
+    "response": {
+      "error": "conversationId must be 1-100 letters, digits, hyphens or underscores"
+    },
+    "historyMessagesSentToModel": null
+  },
+  {
+    "n": 14,
+    "title": "Model failure",
+    "note": "502; nothing is stored for this turn",
+    "request": {
+      "method": "POST",
+      "url": "/api/tutor/chat",
+      "body": {
+        "conversationId": "chat-fail",
+        "prompt": "hello"
+      }
+    },
+    "status": 502,
+    "response": {
+      "error": "The tutor could not answer. Please try again."
+    },
+    "historyMessagesSentToModel": null
+  }
+]
